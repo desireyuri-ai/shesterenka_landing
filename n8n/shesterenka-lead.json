@@ -1,0 +1,264 @@
+{
+  "name": "Шестерёнка — заявка с сайта",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "shesterenka-lead",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a001",
+      "name": "Заявка с сайта",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-340, 300],
+      "webhookId": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a001"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Проверка заявки на стороне сервера. Проверка в браузере — только удобство:\n// её легко обойти, поэтому решение принимается здесь. Заодно данные\n// приводятся к тому виду, в котором их читают в таблице.\n\nconst raw = $input.first().json.body || $input.first().json;\n\nfunction text(value, limit) {\n  return String(value === null || value === undefined ? '' : value)\n    .replace(/\\s+/g, ' ')\n    .trim()\n    .slice(0, limit);\n}\n\n// Google считает формулой всё, что начинается со знака «=», «+», «-» или «@».\n// Такое значение помечаем апострофом: в таблицу попадёт текст, а не вычисление.\n// Иначе в заявке можно прислать формулу и вытащить чужие строки из таблицы.\nfunction guard(value) {\n  return /^[=+@-]/.test(value) ? \"'\" + value : value;\n}\n\nconst name = text(raw.name, 120);\nconst nameLetters = name.replace(/[^А-Яа-яЁёA-Za-z]/g, '');\n\nconst phoneDigits = String(raw.phone === null || raw.phone === undefined ? '' : raw.phone).replace(/\\D/g, '');\nlet digits = phoneDigits;\nif (digits.length === 11 && digits[0] === '8') digits = '7' + digits.slice(1);\nif (digits.length === 10) digits = '7' + digits;\nconst phoneOk = digits.length === 11 && digits[0] === '7';\nconst phone = phoneOk\n  ? '+7 (' + digits.slice(1, 4) + ') ' + digits.slice(4, 7) + '-' + digits.slice(7, 9) + '-' + digits.slice(9, 11)\n  : '';\n\nconst consent = raw.consent === true || raw.consent === 'true' || raw.consent === 'on';\n\nconst car = guard(text(raw.car, 120));\nlet what = guard(text(raw.what, 500));\n\n// Из окна «Заказать звонок» текст может не прийти: строка всё равно должна\n// объяснять, откуда она взялась, иначе в таблице окажется пустая клетка.\nif (!what && text(raw.source, 20) === 'call') what = 'Просили перезвонить';\n\n// Удобный день приходит как 2026-12-20 — в таблице читается как 20.12.2026.\nconst dateRaw = text(raw.date, 10);\nconst datePretty = /^\\d{4}-\\d{2}-\\d{2}$/.test(dateRaw)\n  ? dateRaw.slice(8, 10) + '.' + dateRaw.slice(5, 7) + '.' + dateRaw.slice(0, 4)\n  : '';\nconst whatFull = what + (datePretty ? (what ? '\\n' : '') + 'Удобный день: ' + datePretty : '');\n\n// Время заявки — московское, в каком бы поясе ни стоял сервер n8n.\nconst now = new Date().toLocaleString('ru-RU', {\n  timeZone: 'Europe/Moscow',\n  year: 'numeric', month: '2-digit', day: '2-digit',\n  hour: '2-digit', minute: '2-digit'\n}).replace(',', '');\n\nlet reason = '';\nif (nameLetters.length < 2) reason = 'имя';\nelse if (!phoneOk) reason = 'телефон';\nelse if (!consent) reason = 'согласие';\n\nreturn [{\n  json: {\n    ok: reason === '',\n    reason: reason,\n    'имя': name,\n    'телефон': phone,\n    'марка': car,\n    'что случилось': whatFull,\n    'время': now,\n    'статус': 'новая'\n  }\n}];"
+      },
+      "id": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a002",
+      "name": "Проверка и очистка",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-120, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ok-check",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a003",
+      "name": "Данные корректны?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [100, 300]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "col-1",
+              "name": "имя",
+              "value": "={{ $json[\"имя\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "col-2",
+              "name": "телефон",
+              "value": "={{ $json[\"телефон\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "col-3",
+              "name": "марка",
+              "value": "={{ $json[\"марка\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "col-4",
+              "name": "что случилось",
+              "value": "={{ $json[\"что случилось\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "col-5",
+              "name": "время",
+              "value": "={{ $json[\"время\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "col-6",
+              "name": "статус",
+              "value": "={{ $json[\"статус\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a004",
+      "name": "Только столбцы таблицы",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [320, 200]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "ЗАМЕНИТЕ_НА_ID_ТАБЛИЦЫ",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "ЗАМЕНИТЕ_НА_НАЗВАНИЕ_ЛИСТА",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "valueInputMode": "RAW"
+        }
+      },
+      "id": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a005",
+      "name": "Строка в таблицу",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [540, 200],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, message: 'Заявка принята' }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a006",
+      "name": "Ответ: заявка принята",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, error: $json.reason }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a007",
+      "name": "Ответ: заявка не принята",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [320, 400]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, error: 'таблица недоступна' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a008",
+      "name": "Ответ: сбой записи",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 400]
+    }
+  ],
+  "connections": {
+    "Заявка с сайта": {
+      "main": [
+        [
+          {
+            "node": "Проверка и очистка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Проверка и очистка": {
+      "main": [
+        [
+          {
+            "node": "Данные корректны?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Данные корректны?": {
+      "main": [
+        [
+          {
+            "node": "Только столбцы таблицы",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ответ: заявка не принята",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Только столбцы таблицы": {
+      "main": [
+        [
+          {
+            "node": "Строка в таблицу",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Строка в таблицу": {
+      "main": [
+        [
+          {
+            "node": "Ответ: заявка принята",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ответ: сбой записи",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://rasa7535.app.n8n.cloud; form-action 'none'; base-uri 'none'">
 <title>Автосервис «Шестерёнка» — ремонт с фиксированной сметой, Москва</title>
 <meta name="description" content="Автосервис «Шестерёнка» в Москве: диагностика, ремонт двигателя, подвески и тормозов. Смета до начала работ, гарантия 12 месяцев. Южнопортовая улица, 7с2.">
 <meta name="theme-color" content="#233029">
@@ -461,10 +461,11 @@
 
           <label class="agree">
             <input type="checkbox" id="f-agree" required>
-            <span>Согласен на обработку персональных данных — имени, телефона и того, что я напишу про машину, — чтобы связаться со мной по этой заявке. Согласие можно отозвать письмом на <a href="mailto:zakaz@shesterenka-avto.ru">zakaz@shesterenka-avto.ru</a>. Без согласия перезвонить не сможем, но вы можете позвонить сами. Подробнее — в <a href="politika.html">политике конфиденциальности</a>.</span>
+            <span>Согласен на обработку персональных данных — имени, телефона, машины и того, что я напишу про неисправность, — чтобы связаться со мной по этой заявке. Заявку принимает сервис n8n и записывает в таблицу Google, поэтому данные могут храниться за пределами России. Согласие можно отозвать письмом на <a href="mailto:zakaz@shesterenka-avto.ru">zakaz@shesterenka-avto.ru</a>. Без согласия перезвонить не сможем, но вы можете позвонить сами. Подробнее — в <a href="politika.html">политике конфиденциальности</a>.</span>
           </label>
           <p class="err" data-err="agree" hidden>Без этого согласия позвонить не сможем</p>
           <p class="err" data-err="form" hidden>Проверьте выделенные поля</p>
+          <p class="err" data-err="send" hidden></p>
 
           <button class="btn btn--solid btn--wide" type="submit">Отправить заявку</button>
         </form>
@@ -533,9 +534,10 @@
 
     <label class="agree">
       <input type="checkbox" id="c-agree" required>
-      <span>Согласен на обработку персональных данных — имени и телефона — чтобы перезвонить по этой заявке. Согласие можно отозвать письмом на <a href="mailto:zakaz@shesterenka-avto.ru">zakaz@shesterenka-avto.ru</a>. Подробнее — в <a href="politika.html">политике конфиденциальности</a>.</span>
+      <span>Согласен на обработку персональных данных — имени, телефона и того, что я напишу про машину, — чтобы перезвонить по этой заявке. Заявку принимает сервис n8n и записывает в таблицу Google, поэтому данные могут храниться за пределами России. Согласие можно отозвать письмом на <a href="mailto:zakaz@shesterenka-avto.ru">zakaz@shesterenka-avto.ru</a>. Подробнее — в <a href="politika.html">политике конфиденциальности</a>.</span>
     </label>
     <p class="err" data-err="c-agree" hidden>Без этого согласия позвонить не сможем</p>
+    <p class="err" data-err="send" hidden></p>
 
     <button class="btn btn--solid btn--wide" type="submit">Заказать звонок</button>
   </form>

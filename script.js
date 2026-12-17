@@ -9,10 +9,87 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
 
   /* ------------------------------------------------------------
-     Формы. Заявки никуда не отправляются: страница статичная,
-     приёма заявок у неё нет. Проверка полей и маска телефона —
-     это удобство для человека, а не отправка.
+     Формы. Заявка уходит на сервер приёма (n8n), оттуда строкой
+     в таблицу. Проверка полей и маска телефона — удобство для
+     человека; настоящая проверка на стороне n8n, потому что
+     проверку в браузере легко обойти.
      ------------------------------------------------------------ */
+
+  var LEAD_ENDPOINT = 'https://rasa7535.app.n8n.cloud/webhook/shesterenka-lead';
+  var LEAD_TIMEOUT_MS = 10000;
+
+  /* Адрес вебхука публичный и секретом не является: страница статичная,
+     спрятать в ней нечего — спрятанное всё равно видно в исходнике.
+     Секреты (доступ к таблице) живут на стороне n8n. */
+
+  var LEAD_ERRORS = {
+    network: 'Не удалось отправить: нет связи с сервером. Проверьте интернет и попробуйте снова или позвоните нам: +7 (495) 120-11-40.',
+    data: 'Не получилось отправить: проверьте номер телефона и попробуйте снова.',
+    busy: 'Сейчас слишком много заявок подряд. Подождите минуту и отправьте снова или позвоните нам: +7 (495) 120-11-40.',
+    server: 'Наш сервер не принял заявку. Попробуйте снова через минуту или позвоните сами: +7 (495) 120-11-40.'
+  };
+
+  /**
+   * Отправляет заявку и возвращает обещание: разрешается, когда заявка
+   * принята, иначе отклоняется с причиной, по которой подобран текст
+   * для человека. Ответ читаем только по коду — тело ответа n8n
+   * странице не нужно.
+   */
+  function sendLead(lead) {
+    var stop = new AbortController();
+    var timer = setTimeout(function () { stop.abort(); }, LEAD_TIMEOUT_MS);
+
+    function done(result) { clearTimeout(timer); return result; }
+
+    return fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      mode: 'cors',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(lead),
+      signal: stop.signal
+    }).then(function (response) {
+      if (response.ok) return done(true);
+      var reason = response.status === 400 ? 'data'
+        : response.status === 429 ? 'busy' : 'server';
+      return Promise.reject(done(new Error(reason)));
+    }, function () {
+      // сюда попадают и обрыв связи, и сработавший таймаут
+      return Promise.reject(done(new Error('network')));
+    });
+  }
+
+  /**
+   * Отправка заявки с показом хода. Пока идёт запрос, кнопка заблокирована —
+   * иначе человек нажмёт второй раз и оставит две заявки. Текст ответа
+   * приходит в onDone: null — принято, строка — что сказать человеку.
+   */
+  function submitLead(btn, lead, onDone) {
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Отправляем…';
+
+    function release() {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+
+    sendLead(lead).then(function () {
+      release();
+      onDone(null);
+    }, function (error) {
+      release();
+      onDone(LEAD_ERRORS[error.message] || LEAD_ERRORS.server);
+    });
+  }
+
+  /* Сообщение о неудачной отправке — своей строкой под формой. */
+  function showSendError(form, text) {
+    var el = form.querySelector('[data-err="send"]');
+    if (!el) return;
+    el.textContent = text || '';
+    el.hidden = !text;
+  }
 
   function digitsOf(value) { return String(value).replace(/\D/g, ''); }
 
@@ -401,6 +478,9 @@
     var phone = document.getElementById('f-phone');
     var agree = document.getElementById('f-agree');
     var date = document.getElementById('f-date');
+    var car = document.getElementById('f-car');
+    var what = document.getElementById('f-what');
+    var sendBtn = form.querySelector('button[type="submit"]');
 
     function showErr(key, on) {
       var el = form.querySelector('[data-err="' + key + '"]');
@@ -435,11 +515,26 @@
       if (bad.length) { bad[0].focus(); return; }
       if (agreeBad) { agree.focus(); return; }
 
-      okText.textContent = name.value.trim() + ', перезвоним на ' + phone.value
-        + ' в течение 15 минут в рабочее время и предложим свободное окно.';
-      form.hidden = true;
-      okBox.hidden = false;
-      okBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      showSendError(form, '');
+
+      /* Экран «заявка отправлена» показываем только после ответа сервера:
+         сказать «принято», не отправив, — обман. */
+      submitLead(sendBtn, {
+        name: name.value.trim(),
+        phone: phone.value,
+        car: car ? car.value.trim() : '',
+        what: what ? what.value.trim() : '',
+        date: date ? date.value : '',
+        source: 'booking'
+      }, function (error) {
+        if (error) { showSendError(form, error); return; }
+
+        okText.textContent = name.value.trim() + ', перезвоним на ' + phone.value
+          + ' в течение 15 минут в рабочее время и предложим свободное окно.';
+        form.hidden = true;
+        okBox.hidden = false;
+        okBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      });
     });
 
     var again = document.getElementById('form-again');
@@ -458,6 +553,7 @@
         var key = el.name === 'name' || el.name === 'phone' ? el.name : el.id.replace('f-', '');
         if (key === 'name' || key === 'phone' || key === 'agree') showErr(key, false);
         showErr('form', false);
+        showSendError(form, '');
       });
     });
   })();
@@ -474,6 +570,8 @@
     var name = document.getElementById('c-name');
     var phone = document.getElementById('c-phone');
     var agree = document.getElementById('c-agree');
+    var comment = document.getElementById('c-comment');
+    var sendBtn = form.querySelector('button[type="submit"]');
 
     function showErr(key, on) {
       var el = form.querySelector('[data-err="' + key + '"]');
@@ -491,6 +589,7 @@
       showErr('c-name', false);
       showErr('c-phone', false);
       showErr('c-agree', false);
+      showSendError(form, '');
     }
 
     function open() {
@@ -539,10 +638,23 @@
       if (bad.length) { bad[0].focus(); return; }
       if (agreeBad) { agree.focus(); return; }
 
-      okText.textContent = name.value.trim() + ', перезвоним на ' + phone.value
-        + ' в течение 15 минут в рабочее время.';
-      form.hidden = true;
-      okBox.hidden = false;
+      showSendError(form, '');
+
+      submitLead(sendBtn, {
+        name: name.value.trim(),
+        phone: phone.value,
+        car: '',
+        what: comment ? comment.value.trim() : '',
+        date: '',
+        source: 'call'
+      }, function (error) {
+        if (error) { showSendError(form, error); return; }
+
+        okText.textContent = name.value.trim() + ', перезвоним на ' + phone.value
+          + ' в течение 15 минут в рабочее время.';
+        form.hidden = true;
+        okBox.hidden = false;
+      });
     });
 
     Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (el) {
