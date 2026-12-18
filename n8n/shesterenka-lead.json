@@ -132,7 +132,7 @@
           "schema": []
         },
         "options": {
-          "valueInputMode": "RAW"
+          "cellFormat": "RAW"
         }
       },
       "id": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a005",
