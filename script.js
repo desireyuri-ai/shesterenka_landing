@@ -24,10 +24,17 @@
 
   var LEAD_ERRORS = {
     network: 'Не удалось отправить: нет связи с сервером. Проверьте интернет и попробуйте снова или позвоните нам: +7 (495) 120-11-40.',
-    data: 'Не получилось отправить: проверьте номер телефона и попробуйте снова.',
+    name: 'Не получилось отправить: проверьте, как написано имя, — нужны буквы, а не цифры.',
+    phone: 'Не получилось отправить: проверьте номер телефона — нужны 10 цифр после +7 — и попробуйте снова.',
+    consent: 'Поставьте галочку согласия на обработку данных: без неё перезвонить не сможем.',
+    data: 'Не получилось отправить: проверьте заполненные поля и попробуйте снова.',
     busy: 'Сейчас слишком много заявок подряд. Подождите минуту и отправьте снова или позвоните нам: +7 (495) 120-11-40.',
     server: 'Наш сервер не принял заявку. Попробуйте снова через минуту или позвоните сами: +7 (495) 120-11-40.'
   };
+
+  /* Сервер отказывает с причиной по-русски — «имя», «телефон», «согласие».
+     Показываем человеку именно её, а не общее «проверьте поля». */
+  var LEAD_REASONS = { 'имя': 'name', 'телефон': 'phone', 'согласие': 'consent' };
 
   /**
    * Отправляет заявку и возвращает обещание: разрешается, когда заявка
@@ -50,9 +57,15 @@
       signal: stop.signal
     }).then(function (response) {
       if (response.ok) return done(true);
-      var reason = response.status === 400 ? 'data'
-        : response.status === 429 ? 'busy' : 'server';
-      return Promise.reject(done(new Error(reason)));
+      if (response.status === 429) return Promise.reject(done(new Error('busy')));
+      if (response.status !== 400) return Promise.reject(done(new Error('server')));
+
+      // Отказ по данным: сервер объясняет, что именно не понравилось.
+      return response.json().then(function (body) {
+        return Promise.reject(done(new Error(LEAD_REASONS[body && body.error] || 'data')));
+      }, function () {
+        return Promise.reject(done(new Error('data')));
+      });
     }, function () {
       // сюда попадают и обрыв связи, и сработавший таймаут
       return Promise.reject(done(new Error('network')));
@@ -525,7 +538,8 @@
         car: car ? car.value.trim() : '',
         what: what ? what.value.trim() : '',
         date: date ? date.value : '',
-        source: 'booking'
+        source: 'booking',
+        consent: agree.checked
       }, function (error) {
         if (error) { showSendError(form, error); return; }
 
@@ -646,7 +660,8 @@
         car: '',
         what: comment ? comment.value.trim() : '',
         date: '',
-        source: 'call'
+        source: 'call',
+        consent: agree.checked
       }, function (error) {
         if (error) { showSendError(form, error); return; }
 
