@@ -514,7 +514,7 @@ input, textarea, button, select { font: inherit; color: inherit; }
 
 .wo__class {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .5rem;
 }
 .wo__class legend { grid-column: 1 / -1; }
@@ -1118,13 +1118,6 @@ html.is-modal-open, html.is-modal-open body { overflow: hidden; }
   .hero__watermark { display: none; }
   .wo { box-shadow: 8px 8px 0 rgba(0, 0, 0, .22); }
   .master__ava { width: 46px; height: 46px; font-size: .8125rem; }
-}
-
-/* На самых узких экранах три кнопки типа кузова уже не делятся на три части:
-   подписи в них шире самих кнопок, поэтому третья занимает всю строку. */
-@media (max-width: 430px) {
-  .wo__class { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wo__class .seg:last-of-type { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

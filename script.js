@@ -370,7 +370,7 @@
     var sumEl = document.getElementById('wo-sum');
     var emptyEl = document.getElementById('wo-empty');
     var worksBox = document.querySelector('.wo__works');
-    var classes = document.querySelectorAll('input[name="woclass"]');
+    var terms = document.querySelectorAll('input[name="woterm"]');
     var carEl = document.getElementById('wo-car');
     var sendEl = document.getElementById('wo-send');
     if (!sumEl || !worksBox) return;
@@ -387,8 +387,9 @@
       return null;
     }
 
+    /* Срочное обслуживание дороже обычного на 20 % — надбавка из прайса. */
     function currentMultiplier() {
-      var checked = document.querySelector('input[name="woclass"]:checked');
+      var checked = document.querySelector('input[name="woterm"]:checked');
       return checked ? parseFloat(checked.value) : 1;
     }
 
@@ -449,7 +450,7 @@
       });
     });
 
-    Array.prototype.forEach.call(classes, function (r) { r.addEventListener('change', recalc); });
+    Array.prototype.forEach.call(terms, function (r) { r.addEventListener('change', recalc); });
     Array.prototype.forEach.call(boxes(), function (b) { b.addEventListener('change', recalc); });
     recalc();
 

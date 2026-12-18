@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://rasa7535.app.n8n.cloud; form-action 'none'; base-uri 'none'">
 <title>Автосервис «Шестерёнка» — ремонт с фиксированной сметой, Москва</title>
-<meta name="description" content="Автосервис «Шестерёнка» в Москве: диагностика, ремонт двигателя, подвески и тормозов. Смета до начала работ, гарантия 12 месяцев. Южнопортовая улица, 7с2.">
+<meta name="description" content="Автосервис «Шестерёнка» в Москве: компьютерная диагностика, плановое обслуживание, ремонт двигателя и тормозов. Смета до начала работ, гарантия на работу 6 месяцев. Южнопортовая улица, 7с2.">
 <meta name="theme-color" content="#233029">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon.svg">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Автосервис «Шестерёнка»">
 <meta property="og:title" content="Автосервис «Шестерёнка» — сначала смета, потом ремонт">
-<meta property="og:description" content="Смотрим машину, считаем работу и запчасти, фиксируем сумму в заказ-наряде. Гарантия на работу 12 месяцев. Москва, Южнопортовая улица, 7с2.">
+<meta property="og:description" content="Смотрим машину, считаем работу и запчасти, фиксируем сумму в заказ-наряде. Гарантия на работу 6 месяцев. Москва, Южнопортовая улица, 7с2.">
 <meta property="og:image" content="https://desireyuri-ai.github.io/shesterenka_landing/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Автосервис «Шестерёнка» — сначала смета, потом ремонт">
-<meta name="twitter:description" content="Смета до начала работ, гарантия 12 месяцев. Москва, Южнопортовая улица, 7с2.">
+<meta name="twitter:description" content="Смета до начала работ, гарантия на работу 6 месяцев. Москва, Южнопортовая улица, 7с2.">
 <meta name="twitter:image" content="https://desireyuri-ai.github.io/shesterenka_landing/og.png">
 <meta name="twitter:image:alt" content="Автосервис «Шестерёнка»: сначала смета, потом ремонт">
 <link rel="stylesheet" href="styles.css">
@@ -34,12 +34,12 @@
   "name": "Автосервис «Шестерёнка»",
   "url": "https://desireyuri-ai.github.io/shesterenka_landing/",
   "image": "https://desireyuri-ai.github.io/shesterenka_landing/og.png",
-  "description": "Ремонт легковых автомобилей: диагностика, двигатель, подвеска, тормоза. Смета до начала работ, гарантия на работу 12 месяцев.",
+  "description": "Ремонт легковых автомобилей: компьютерная диагностика, плановое обслуживание, двигатель и тормоза. Смета до начала работ, гарантия на работу 6 месяцев.",
   "telephone": "+7-495-120-11-40",
   "email": "zakaz@shesterenka-avto.ru",
-  "priceRange": "600 ₽",
+  "priceRange": "500 ₽",
   "currenciesAccepted": "RUB",
-  "paymentAccepted": "Наличные, карта, безналичный расчёт",
+  "paymentAccepted": "Наличные, банковские карты, СБП",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Южнопортовая улица, 7, строение 2",
@@ -48,15 +48,21 @@
   },
   "areaServed": { "@type": "City", "name": "Москва" },
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "20:00" }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "10:00", "closes": "17:00" }
   ],
   "makesOffer": [
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Компьютерная диагностика" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Замена ремня ГРМ" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Замена тормозных колодок" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Развал-схождение" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Замена масла и фильтров" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ремонт подвески" } }
+    { "@type": "Offer", "price": "2000", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Замена масла двигателя" } },
+    { "@type": "Offer", "price": "600", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Замена масляного фильтра" } },
+    { "@type": "Offer", "price": "500", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Замена воздушного фильтра" } },
+    { "@type": "Offer", "price": "1800", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Замена свечей зажигания" } },
+    { "@type": "Offer", "price": "3500", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Замена тормозных колодок (передних)" } },
+    { "@type": "Offer", "price": "6500", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Замена тормозных дисков" } },
+    { "@type": "Offer", "price": "12000", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Замена ремня ГРМ" } },
+    { "@type": "Offer", "price": "1500", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Компьютерная диагностика" } },
+    { "@type": "Offer", "price": "1000", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Диагностика подвески" } },
+    { "@type": "Offer", "price": "3200", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Заправка кондиционера" } },
+    { "@type": "Offer", "price": "2400", "priceCurrency": "RUB", "itemOffered": { "@type": "Service", "name": "Шиномонтаж (4 колеса)" } }
   ]
 }
 </script>
@@ -101,7 +107,7 @@
     <span class="hero__watermark" data-watermark aria-hidden="true"></span>
     <div class="wrap hero__in">
       <div class="hero__lead">
-        <p class="hero__where">Москва, Южнопортовая 7с2 · Пн–Сб 09:00–20:00</p>
+        <p class="hero__where">Москва, Южнопортовая 7с2 · Пн–Пт 09:00–19:00, Сб 10:00–17:00</p>
         <h1 class="hero__h1">Сначала смета,<br>потом ремонт</h1>
         <p class="hero__sub">
           Смотрим машину, считаем работу и запчасти, фиксируем сумму в заказ-наряде — и делаем
@@ -116,15 +122,15 @@
         <dl class="facts">
           <div class="fact">
             <dt>Гарантия на работу</dt>
-            <dd>12 мес.</dd>
+            <dd>6 мес.</dd>
           </div>
           <div class="fact">
-            <dt>Диагностика при ремонте</dt>
-            <dd>0 ₽</dd>
+            <dt>Компьютерная диагностика</dt>
+            <dd>1 500 ₽</dd>
           </div>
           <div class="fact">
-            <dt>Подъёмников в цехе</dt>
-            <dd>6</dd>
+            <dt>Оплата</dt>
+            <dd>нал., карта, СБП</dd>
           </div>
         </dl>
       </div>
@@ -137,7 +143,7 @@
         </div>
         <p class="wo__hint">
           Отметьте, что нужно сделать — посчитаем работу сразу. Работы можно добавлять кликом
-          прямо из прайса ниже. Запчасти считаем отдельно, по закупочной накладной и без наценки.
+          прямо из прайса ниже. Стоимость запчастей оплачивается отдельно.
         </p>
 
         <div class="wo__field">
@@ -147,19 +153,18 @@
 
         <fieldset class="wo__works">
           <legend>Работы</legend>
-          <label class="chk"><input type="checkbox" value="1200" data-w="Компьютерная диагностика"><span>Компьютерная диагностика</span><b>1 200 ₽</b></label>
-          <label class="chk"><input type="checkbox" value="900" data-w="Замена моторного масла и фильтра"><span>Замена моторного масла и фильтра</span><b>900 ₽</b></label>
-          <label class="chk"><input type="checkbox" value="1400" data-w="Замена тормозных колодок, одна ось"><span>Замена тормозных колодок, одна ось</span><b>1 400 ₽</b></label>
-          <label class="chk"><input type="checkbox" value="2500" data-w="Развал-схождение на 3D-стенде"><span>Развал-схождение на 3D-стенде</span><b>2 500 ₽</b></label>
-          <label class="chk"><input type="checkbox" value="6500" data-w="Замена ремня ГРМ с роликами"><span>Замена ремня ГРМ с роликами</span><b>6 500 ₽</b></label>
-          <label class="chk"><input type="checkbox" value="2200" data-w="Замена амортизатора"><span>Замена амортизатора</span><b>2 200 ₽</b></label>
+          <label class="chk"><input type="checkbox" value="1500" data-w="Компьютерная диагностика"><span>Компьютерная диагностика</span><b>1 500 ₽</b></label>
+          <label class="chk"><input type="checkbox" value="2000" data-w="Замена масла двигателя"><span>Замена масла двигателя</span><b>2 000 ₽</b></label>
+          <label class="chk"><input type="checkbox" value="3500" data-w="Замена тормозных колодок (передних)"><span>Замена тормозных колодок (передних)</span><b>3 500 ₽</b></label>
+          <label class="chk"><input type="checkbox" value="12000" data-w="Замена ремня ГРМ"><span>Замена ремня ГРМ</span><b>12 000 ₽</b></label>
+          <label class="chk"><input type="checkbox" value="6500" data-w="Замена тормозных дисков"><span>Замена тормозных дисков</span><b>6 500 ₽</b></label>
+          <label class="chk"><input type="checkbox" value="2400" data-w="Шиномонтаж (4 колеса)"><span>Шиномонтаж (4 колеса)</span><b>2 400 ₽</b></label>
         </fieldset>
 
         <fieldset class="wo__class">
-          <legend>Тип кузова</legend>
-          <label class="seg"><input type="radio" name="woclass" value="1" checked><span>Легковая</span></label>
-          <label class="seg"><input type="radio" name="woclass" value="1.25"><span>Кроссовер</span></label>
-          <label class="seg"><input type="radio" name="woclass" value="1.4"><span>Коммерческая</span></label>
+          <legend>Срок работ</legend>
+          <label class="seg"><input type="radio" name="woterm" value="1" checked><span>Обычный</span></label>
+          <label class="seg"><input type="radio" name="woterm" value="1.2"><span>Срочно, +20 %</span></label>
         </fieldset>
 
         <div class="wo__total">
@@ -178,87 +183,77 @@
     <div class="wrap">
       <div class="shead">
         <h2 class="shead__h">Что сколько стоит</h2>
-        <p class="shead__meta">Цены указаны за работу. Действуют с 1 декабря 2026 года</p>
+        <p class="shead__meta">Цены указаны за работу. Запчасти оплачиваются отдельно</p>
       </div>
 
       <div class="groups">
         <div class="group">
-          <h3 class="group__h">Диагностика и плановое ТО</h3>
+          <h3 class="group__h">Диагностика</h3>
           <ul class="plist">
             <li class="prow">
-              <button class="prow__btn" type="button" data-work="Компьютерная диагностика" data-price="1200">Компьютерная диагностика<span class="prow__note">бесплатно, если ремонт делаете у нас</span><span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">1 200 ₽</span>
+              <button class="prow__btn" type="button" data-work="Компьютерная диагностика" data-price="1500">Компьютерная диагностика<span class="prow__note">бесплатно при ремонте дороже 25 000 ₽</span><span class="vh"> — добавить в заказ-наряд</span></button>
+              <span class="prow__fill"></span><span class="prow__price">1 500 ₽</span>
             </li>
             <li class="prow">
-              <button class="prow__btn" type="button" data-work="Замена моторного масла и фильтра" data-price="900">Замена моторного масла и фильтра<span class="prow__note">масло и фильтр — ваши или со склада</span><span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">900 ₽</span>
-            </li>
-            <li class="prow">
-              <button class="prow__btn" type="button" data-work="Замена воздушного и салонного фильтра" data-price="600">Замена воздушного и салонного фильтра<span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">600 ₽</span>
-            </li>
-            <li class="prow">
-              <button class="prow__btn" type="button" data-work="Замена свечей зажигания" data-price="1400">Замена свечей зажигания<span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">1 400 ₽</span>
+              <button class="prow__btn" type="button" data-work="Диагностика подвески" data-price="1000">Диагностика подвески<span class="vh"> — добавить в заказ-наряд</span></button>
+              <span class="prow__fill"></span><span class="prow__price">1 000 ₽</span>
             </li>
           </ul>
         </div>
 
         <div class="group">
-          <h3 class="group__h">Двигатель и трансмиссия</h3>
+          <h3 class="group__h">Обслуживание</h3>
           <ul class="plist">
             <li class="prow">
-              <button class="prow__btn" type="button" data-work="Замена ремня ГРМ с роликами" data-price="6500">Замена ремня ГРМ с роликами<span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">6 500 ₽</span>
-            </li>
-            <li class="prow">
-              <button class="prow__btn" type="button" data-work="Замена сцепления" data-price="9800">Замена сцепления<span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">9 800 ₽</span>
-            </li>
-            <li class="prow">
-              <button class="prow__btn" type="button" data-work="Замена прокладки ГБЦ" data-price="18000">Замена прокладки ГБЦ<span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">18 000 ₽</span>
-            </li>
-            <li class="prow">
-              <button class="prow__btn" type="button" data-work="Капитальный ремонт двигателя" data-price="45000">Капитальный ремонт двигателя<span class="prow__note">разборка бесплатна, если соглашаетесь на ремонт</span><span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">45 000 ₽</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="group">
-          <h3 class="group__h">Подвеска, тормоза, шины</h3>
-          <ul class="plist">
-            <li class="prow">
-              <button class="prow__btn" type="button" data-work="Замена тормозных колодок, одна ось" data-price="1400">Замена тормозных колодок, одна ось<span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">1 400 ₽</span>
-            </li>
-            <li class="prow">
-              <button class="prow__btn" type="button" data-work="Замена тормозных дисков, одна ось" data-price="2100">Замена тормозных дисков, одна ось<span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">2 100 ₽</span>
-            </li>
-            <li class="prow">
-              <button class="prow__btn" type="button" data-work="Замена амортизатора" data-price="2200">Замена амортизатора<span class="prow__note">за одну стойку</span><span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">2 200 ₽</span>
-            </li>
-            <li class="prow">
-              <button class="prow__btn" type="button" data-work="Развал-схождение на 3D-стенде" data-price="2500">Развал-схождение на 3D-стенде<span class="vh"> — добавить в заказ-наряд</span></button>
-              <span class="prow__fill"></span><span class="prow__price">2 500 ₽</span>
-            </li>
-            <li class="prow">
-              <button class="prow__btn" type="button" data-work="Шиномонтаж R13–R20, четыре колеса" data-price="2000">Шиномонтаж R13–R20, четыре колеса<span class="vh"> — добавить в заказ-наряд</span></button>
+              <button class="prow__btn" type="button" data-work="Замена масла двигателя" data-price="2000">Замена масла двигателя<span class="prow__note">масло оплачивается отдельно</span><span class="vh"> — добавить в заказ-наряд</span></button>
               <span class="prow__fill"></span><span class="prow__price">2 000 ₽</span>
             </li>
             <li class="prow">
-              <button class="prow__btn" type="button" data-work="Замена аккумулятора" data-price="600">Замена аккумулятора<span class="vh"> — добавить в заказ-наряд</span></button>
+              <button class="prow__btn" type="button" data-work="Замена масляного фильтра" data-price="600">Замена масляного фильтра<span class="vh"> — добавить в заказ-наряд</span></button>
               <span class="prow__fill"></span><span class="prow__price">600 ₽</span>
+            </li>
+            <li class="prow">
+              <button class="prow__btn" type="button" data-work="Замена воздушного фильтра" data-price="500">Замена воздушного фильтра<span class="vh"> — добавить в заказ-наряд</span></button>
+              <span class="prow__fill"></span><span class="prow__price">500 ₽</span>
+            </li>
+            <li class="prow">
+              <button class="prow__btn" type="button" data-work="Замена свечей зажигания" data-price="1800">Замена свечей зажигания<span class="vh"> — добавить в заказ-наряд</span></button>
+              <span class="prow__fill"></span><span class="prow__price">1 800 ₽</span>
+            </li>
+            <li class="prow">
+              <button class="prow__btn" type="button" data-work="Заправка кондиционера" data-price="3200">Заправка кондиционера<span class="vh"> — добавить в заказ-наряд</span></button>
+              <span class="prow__fill"></span><span class="prow__price">3 200 ₽</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3 class="group__h">Ремонт и шиномонтаж</h3>
+          <ul class="plist">
+            <li class="prow">
+              <button class="prow__btn" type="button" data-work="Замена ремня ГРМ" data-price="12000">Замена ремня ГРМ<span class="vh"> — добавить в заказ-наряд</span></button>
+              <span class="prow__fill"></span><span class="prow__price">12 000 ₽</span>
+            </li>
+            <li class="prow">
+              <button class="prow__btn" type="button" data-work="Замена тормозных колодок (передних)" data-price="3500">Замена тормозных колодок (передних)<span class="vh"> — добавить в заказ-наряд</span></button>
+              <span class="prow__fill"></span><span class="prow__price">3 500 ₽</span>
+            </li>
+            <li class="prow">
+              <button class="prow__btn" type="button" data-work="Замена тормозных дисков" data-price="6500">Замена тормозных дисков<span class="vh"> — добавить в заказ-наряд</span></button>
+              <span class="prow__fill"></span><span class="prow__price">6 500 ₽</span>
+            </li>
+            <li class="prow">
+              <button class="prow__btn" type="button" data-work="Шиномонтаж (4 колеса)" data-price="2400">Шиномонтаж (4 колеса)<span class="vh"> — добавить в заказ-наряд</span></button>
+              <span class="prow__fill"></span><span class="prow__price">2 400 ₽</span>
             </li>
           </ul>
         </div>
       </div>
 
       <p class="note">
-        Не нашли свою работу в списке? Позвоните — назовём цену по телефону, без «приезжайте, посмотрим на месте».
+        Срочное обслуживание считается с наценкой 20 %. При ремонте дороже 25 000 ₽ диагностика бесплатна.
+        Автомобиль выдаётся после полной оплаты. Не нашли свою работу в списке? Позвоните — назовём
+        цену по телефону, без «приезжайте, посмотрим на месте».
       </p>
     </div>
   </section>
@@ -291,7 +286,7 @@
         <li class="step">
           <span class="step__mark" data-step-gear aria-hidden="true"></span>
           <h3 class="step__h">Выдача и гарантия</h3>
-          <p>Показываем замененные детали, отдаём протокол работ и чек. Гарантия на работу — 12 месяцев или 20 000 км.</p>
+          <p>Показываем замененные детали, отдаём протокол работ и чек. Гарантия на работу — 6 месяцев, на запасные части — гарантия производителя.</p>
         </li>
       </ol>
     </div>
@@ -381,7 +376,7 @@
       <div class="accordion">
         <details class="acc">
           <summary>Записываться обязательно?</summary>
-          <div class="acc__body"><p>Да, лучше записаться: без записи можем не найти свободный подъёмник и мастер будет занят. Но если проблема серьёзная — тормоза, перегрев, не заводится — звоните, посмотрим, что можно сделать сегодня.</p></div>
+          <div class="acc__body"><p>Приём ведём по предварительной записи, но если мастер свободен — примем и без записи. Время работы: Пн–Пт 09:00–19:00, Сб 10:00–17:00, воскресенье — выходной.</p></div>
         </details>
         <details class="acc">
           <summary>Можно приехать со своими запчастями?</summary>
@@ -389,11 +384,11 @@
         </details>
         <details class="acc">
           <summary>Сколько стоит диагностика, если ремонт делать не у вас?</summary>
-          <div class="acc__body"><p>Компьютерная диагностика — 1 200 ₽. Если после неё вы соглашаетесь на ремонт у нас, эти деньги не берём. Поиск сложной неисправности по электрике считаем по часам: 1 800 ₽ в час, обычно укладываемся в два часа.</p></div>
+          <div class="acc__body"><p>Компьютерная диагностика — 1 500 ₽, диагностика подвески — 1 000 ₽. Если ремонт у нас обойдётся дороже 25 000 ₽, диагностика бесплатна.</p></div>
         </details>
         <details class="acc">
           <summary>Что входит в гарантию?</summary>
-          <div class="acc__body"><p>12 месяцев или 20 000 км на работу — смотря что наступит раньше. На детали действует гарантия производителя, обычно от 6 месяцев. Если по нашей вине придётся переделывать — переделываем бесплатно и без очереди.</p></div>
+          <div class="acc__body"><p>На выполненные работы — 6 месяцев. На запасные части действует гарантия производителя. Если по нашей вине придётся переделывать — переделываем бесплатно.</p></div>
         </details>
         <details class="acc">
           <summary>Можно посмотреть на ремонт?</summary>
@@ -401,7 +396,11 @@
         </details>
         <details class="acc">
           <summary>Работаете с юридическими лицами?</summary>
-          <div class="acc__body"><p>Да, по счёту с отсрочкой платежа. Документы закрываем в течение недели после работ, есть договор на регулярное обслуживание парка.</p></div>
+          <div class="acc__body"><p>Да, договор оказания услуг подписываем и с организациями. По договору мы выполняем ремонт и техническое обслуживание, вы оплачиваете работы и принимаете автомобиль. Отказаться от ремонта можно до начала работ; если работы уже начаты, оплачиваются фактически выполненные. Оплата — наличные, банковские карты или СБП, машину отдаём после полной оплаты.</p></div>
+        </details>
+        <details class="acc">
+          <summary>Можно ли вернуть деньги?</summary>
+          <div class="acc__body"><p>Да, за те услуги, которые фактически не были оказаны. Работы, которые мастер уже выполнил, оплачиваются.</p></div>
         </details>
         <details class="acc">
           <summary>По каким правилам вы работаете?</summary>
@@ -420,14 +419,14 @@
           <li><span>Адрес</span><b>Москва, Южнопортовая ул., 7, строение 2</b><em>въезд через КПП, ворота № 4 — жёлтые, с шестерёнкой</em></li>
           <li><span>Телефон</span><b><a href="tel:+74951201140">+7 (495) 120-11-40</a></b><em>WhatsApp и Telegram — по этому же номеру</em></li>
           <li><span>Почта</span><b><a href="mailto:zakaz@shesterenka-avto.ru">zakaz@shesterenka-avto.ru</a></b><em>для юрлиц и запросов документов</em></li>
-          <li><span>Часы работы</span><b>Пн–Сб 09:00–20:00</b><em>Вс — только по записи</em></li>
+          <li><span>Часы работы</span><b>Пн–Пт 09:00–19:00, Сб 10:00–17:00</b><em>Вс — выходной</em></li>
         </ul>
         <p class="contacts__route">12 минут пешком от метро «Печатники», 5 минут на машине от «Кожуховской». Парковка перед воротами бесплатная, на время работ можно оставить машину на ночь.</p>
       </div>
 
       <div class="formbox">
         <h3 class="formbox__h">Записаться на ремонт</h3>
-        <p class="formbox__sub">Перезвоним в течение 15 минут в рабочее время и предложим свободное окно.</p>
+        <p class="formbox__sub">Перезвоним в рабочее время и предложим свободное окно.</p>
 
         <form class="form" id="booking-form" novalidate>
           <div class="form__row">
@@ -472,7 +471,7 @@
 
         <div class="formok" id="formok" hidden>
           <h4 class="formok__h">Заявка отправлена</h4>
-          <p id="formok-text">Перезвоним в течение 15 минут в рабочее время.</p>
+          <p id="formok-text">Перезвоним в рабочее время.</p>
           <button class="btn btn--ghost btn--sm" type="button" id="form-again">Отправить ещё одну</button>
         </div>
       </div>
@@ -497,7 +496,7 @@
       <a href="#faq">Вопросы</a>
       <a href="politika.html">Политика конфиденциальности</a>
     </nav>
-    <p class="foot__legal">Индивидуальный предприниматель Кузнецов Д. А. · ИНН 771234567890 · ОГРНИП 304771234500012 · Москва, Южнопортовая ул., 7, строение 2 · © 2026. Реквизиты и цены на странице — образец для проверки вёрстки, перед публикацией подставьте настоящие.</p>
+    <p class="foot__legal">Индивидуальный предприниматель Кузнецов Д. А. · ИНН 771234567890 · ОГРНИП 304771234500012 · Москва, Южнопортовая ул., 7, строение 2 · © 2026. Реквизиты — образец для проверки вёрстки, перед публикацией подставьте настоящие. Цены, часы работы и условия взяты из прайса и регламента автосервиса.</p>
   </div>
 </footer>
 
@@ -515,7 +514,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       </button>
     </div>
-    <p class="modal__sub">Перезвоним в течение 15 минут в рабочее время. Или позвоните сами: <a href="tel:+74951201140">+7 (495) 120-11-40</a>.</p>
+    <p class="modal__sub">Перезвоним в рабочее время. Или позвоните сами: <a href="tel:+74951201140">+7 (495) 120-11-40</a>.</p>
 
     <div class="field">
       <label for="c-name">Как вас зовут</label>
