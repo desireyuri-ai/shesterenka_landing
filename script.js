@@ -15,6 +15,12 @@
      проверку в браузере легко обойти.
      ------------------------------------------------------------ */
 
+  /* Куда уходит заявка. Сначала — на свой приёмный адрес на том же домене,
+     где открыта страница (прослойка /api/lead на Vercel): с мобильного
+     интернета ответ до телефона доходит именно по своему домену, а до чужого
+     не доходит вовсе. Прямой адрес сервиса остаётся для хостингов без своего
+     сервера — так устроен GitHub Pages, функций там не бывает. */
+  var LEAD_OWN_PATH = '/api/lead';
   var LEAD_ENDPOINT = 'https://rasa7535.app.n8n.cloud/webhook/shesterenka-lead';
   /* Сколько ждём ответа сервера. Заявка целиком занимает у сервиса около
      четырёх секунд, но путь до него с мобильного интернета бывает в разы
@@ -57,6 +63,17 @@
    * для человека. Ответ читаем только по коду — тело ответа n8n
    * странице не нужно.
    */
+  function askServer(url, lead, signal) {
+    return fetch(url, {
+      method: 'POST',
+      mode: 'cors',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(lead),
+      signal: signal
+    });
+  }
+
   function sendLead(lead) {
     var stop = new AbortController();
     var timedOut = false;
@@ -64,14 +81,14 @@
 
     function done(result) { clearTimeout(timer); return result; }
 
-    return fetch(LEAD_ENDPOINT, {
-      method: 'POST',
-      mode: 'cors',
-      credentials: 'omit',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(lead),
-      signal: stop.signal
-    }).then(function (response) {
+    /* Сюда попадают и обрыв связи, и сработавший таймаут. Различаем их
+       по метке таймера: человеку это разные советы — «проверьте интернет»
+       и «сервер не ответил, попробуйте ещё раз». */
+    function failed() {
+      return Promise.reject(done(new Error(timedOut ? 'timeout' : 'network')));
+    }
+
+    function readAnswer(response) {
       if (response.ok) return done(true);
       if (response.status === 429) return Promise.reject(done(new Error('busy')));
       if (response.status !== 400) return Promise.reject(done(new Error('server')));
@@ -82,12 +99,20 @@
       }, function () {
         return Promise.reject(done(new Error('data')));
       });
-    }, function () {
-      // Сюда попадают и обрыв связи, и сработавший таймаут. Различаем их
-      // по метке таймера: человеку это разные советы — «проверьте интернет»
-      // и «сервер не ответил, попробуйте ещё раз».
-      return Promise.reject(done(new Error(timedOut ? 'timeout' : 'network')));
-    });
+    }
+
+    /* Откат на прямой адрес делаем только тогда, когда своего приёмного
+       адреса на этом хостинге нет вовсе — 404, 405 или 501. При любом другом
+       ответе откат запрещён: заявка могла уже дойти до сервиса, и вторым
+       запросом мы завели бы дубль.
+
+       Оба запроса живут под одним таймером: для человека ожидание общее,
+       а не своё у каждого адреса. */
+    return askServer(LEAD_OWN_PATH, lead, stop.signal).then(function (response) {
+      var noSuchRoute = response.status === 404 || response.status === 405 || response.status === 501;
+      if (!noSuchRoute) return readAnswer(response);
+      return askServer(LEAD_ENDPOINT, lead, stop.signal).then(readAnswer, failed);
+    }, failed);
   }
 
   /**
