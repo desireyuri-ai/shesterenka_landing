@@ -16,21 +16,32 @@
      ------------------------------------------------------------ */
 
   var LEAD_ENDPOINT = 'https://rasa7535.app.n8n.cloud/webhook/shesterenka-lead';
-  var LEAD_TIMEOUT_MS = 10000;
+  /* Двадцать секунд, а не десять: заявка целиком занимает у сервиса около
+     четырёх секунд, а на мобильной сети с холодным запуском n8n десяти
+     не хватает — страница обрывала запрос до ответа. */
+  var LEAD_TIMEOUT_MS = 20000;
 
   /* Адрес вебхука публичный и секретом не является: страница статичная,
      спрятать в ней нечего — спрятанное всё равно видно в исходнике.
      Секреты (доступ к таблице) живут на стороне n8n. */
 
+  var LEAD_PHONE = '+7 (495) 120-11-40';
+  var LEAD_PHONE_HREF = 'tel:+74951201140';
+
   var LEAD_ERRORS = {
-    network: 'Не удалось отправить: нет связи с сервером. Проверьте интернет и попробуйте снова или позвоните нам: +7 (495) 120-11-40.',
+    network: 'Не удалось отправить: нет связи с сервером. Проверьте интернет и попробуйте снова или позвоните нам:',
+    timeout: 'Сервер не ответил за двадцать секунд — заявка не ушла. Попробуйте снова или позвоните нам:',
     name: 'Не получилось отправить: проверьте, как написано имя, — нужны буквы, а не цифры.',
     phone: 'Не получилось отправить: проверьте номер телефона — нужны 10 цифр после +7 — и попробуйте снова.',
     consent: 'Поставьте галочку согласия на обработку данных: без неё перезвонить не сможем.',
     data: 'Не получилось отправить: проверьте заполненные поля и попробуйте снова.',
-    busy: 'Сейчас слишком много заявок подряд. Подождите минуту и отправьте снова или позвоните нам: +7 (495) 120-11-40.',
-    server: 'Наш сервер не принял заявку. Попробуйте снова через минуту или позвоните сами: +7 (495) 120-11-40.'
+    busy: 'Сейчас слишком много заявок подряд. Подождите минуту и отправьте снова или позвоните нам:',
+    server: 'Наш сервер не принял заявку. Попробуйте снова через минуту или позвоните сами:'
   };
+
+  /* Где человеку остаётся только позвонить — номер приписываем ссылкой:
+     на телефоне это одно нажатие, а не «выделить и набрать». */
+  var LEAD_PHONE_KINDS = { network: true, timeout: true, busy: true, server: true };
 
   /* Сервер отказывает с причиной по-русски — «имя», «телефон», «согласие».
      Показываем человеку именно её, а не общее «проверьте поля». */
@@ -44,7 +55,8 @@
    */
   function sendLead(lead) {
     var stop = new AbortController();
-    var timer = setTimeout(function () { stop.abort(); }, LEAD_TIMEOUT_MS);
+    var timedOut = false;
+    var timer = setTimeout(function () { timedOut = true; stop.abort(); }, LEAD_TIMEOUT_MS);
 
     function done(result) { clearTimeout(timer); return result; }
 
@@ -67,8 +79,10 @@
         return Promise.reject(done(new Error('data')));
       });
     }, function () {
-      // сюда попадают и обрыв связи, и сработавший таймаут
-      return Promise.reject(done(new Error('network')));
+      // Сюда попадают и обрыв связи, и сработавший таймаут. Различаем их
+      // по метке таймера: человеку это разные советы — «проверьте интернет»
+      // и «сервер не ответил, попробуйте ещё раз».
+      return Promise.reject(done(new Error(timedOut ? 'timeout' : 'network')));
     });
   }
 
@@ -91,16 +105,28 @@
       release();
       onDone(null);
     }, function (error) {
+      var kind = LEAD_ERRORS[error.message] ? error.message : 'server';
       release();
-      onDone(LEAD_ERRORS[error.message] || LEAD_ERRORS.server);
+      onDone(LEAD_ERRORS[kind], !!LEAD_PHONE_KINDS[kind]);
     });
   }
 
-  /* Сообщение о неудачной отправке — своей строкой под формой. */
-  function showSendError(form, text) {
+  /* Сообщение о неудачной отправке — своей строкой под формой.
+     Номер телефона приписываем ссылкой, а не текстом. Узел собираем
+     вручную через createElement и textContent: вставлять разметку
+     строкой в проекте запрещено. */
+  function showSendError(form, text, withPhone) {
     var el = form.querySelector('[data-err="send"]');
     if (!el) return;
     el.textContent = text || '';
+    if (text && withPhone) {
+      var tel = document.createElement('a');
+      tel.href = LEAD_PHONE_HREF;
+      tel.textContent = LEAD_PHONE;
+      el.appendChild(document.createTextNode(' '));
+      el.appendChild(tel);
+      el.appendChild(document.createTextNode('.'));
+    }
     el.hidden = !text;
   }
 
@@ -541,8 +567,8 @@
         date: date ? date.value : '',
         source: 'booking',
         consent: agree.checked
-      }, function (error) {
-        if (error) { showSendError(form, error); return; }
+      }, function (error, withPhone) {
+        if (error) { showSendError(form, error, withPhone); return; }
 
         okText.textContent = name.value.trim() + ', перезвоним на ' + phone.value
           + ' в течение 15 минут в рабочее время и предложим свободное окно.';
@@ -663,8 +689,8 @@
         date: '',
         source: 'call',
         consent: agree.checked
-      }, function (error) {
-        if (error) { showSendError(form, error); return; }
+      }, function (error, withPhone) {
+        if (error) { showSendError(form, error, withPhone); return; }
 
         okText.textContent = name.value.trim() + ', перезвоним на ' + phone.value
           + ' в течение 15 минут в рабочее время.';
