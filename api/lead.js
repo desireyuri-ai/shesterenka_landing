@@ -26,7 +26,41 @@ var LEAD_ENDPOINT = 'https://rasa7535.app.n8n.cloud/webhook/shesterenka-lead';
    прослойки: тянуть дольше, чем готов ждать человек, смысла нет. */
 var WAIT_MS = 45000;
 
+/* Кому разрешено обращаться к приёмному адресу — только двум своим адресам
+   сайта. Страница с GitHub Pages шлёт заявку сюда, потому что своего сервера
+   у того хостинга не бывает. Чужим сайтам — нет: иначе адрес стал бы открытой
+   дверью, и в таблицу заявок писал бы кто угодно. Новый адрес сайта (свой
+   домен, переименованный проект) надо вписать и здесь, и в script.js. */
+var ALLOWED_ORIGINS = {
+  'https://desireyuri-ai.github.io': true,
+  'https://shesterenkalanding.vercel.app': true
+};
+
 module.exports = async function handler(req, res) {
+  /* Запросы из браузера приходят с пометкой источника. Своего источника
+     разрешаем, чужого отсекаем сразу, не записывая ничего: иначе браузер
+     заблокировал бы ответ, а строка в таблице уже появилась бы.
+
+     Запросы без пометки (curl, проверки, сервер-серверу) пропускаем: CORS —
+     это защита браузера, и она в такой ситуации не работает ни у кого. */
+  var origin = (req.headers && req.headers.origin) || '';
+  if (origin) {
+    res.setHeader('Vary', 'Origin');
+    if (!ALLOWED_ORIGINS[origin]) {
+      res.status(403).json({ ok: false, error: 'источник' });
+      return;
+    }
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  }
+
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Max-Age', '86400');
+    res.status(204).end();
+    return;
+  }
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     res.status(405).json({ ok: false, error: 'метод' });
