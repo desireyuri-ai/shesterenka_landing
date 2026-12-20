@@ -439,14 +439,6 @@
       mark.appendChild(miniGear(10, 2, 2.9, false));
     });
 
-    // мастера: зубчатая обойма вокруг инициалов
-    Array.prototype.forEach.call(document.querySelectorAll('.master__ava'), function (ava) {
-      var ring = document.createElement('span');
-      ring.className = 'ava__ring';
-      ring.appendChild(miniGear(14, 1.55, 0, false));
-      ava.insertBefore(ring, ava.firstChild);
-    });
-
     // вопросы: шестерёнка вместо стрелки
     Array.prototype.forEach.call(document.querySelectorAll('.acc summary'), function (sum) {
       var mark = document.createElement('span');
@@ -478,6 +470,34 @@
       }
       return null;
     }
+
+    /* Цена живёт в одном месте — в видимой строке прайса. Наряд берёт число
+       оттуда, а не хранит своё: иначе при смене прайса цены разойдутся тихо. */
+    function priceFromText(text) {
+      var digits = String(text).replace(/[^\d]/g, '');
+      return digits ? Number(digits) : 0;
+    }
+
+    function priceRow(btn) {
+      var row = btn.closest('.prow');
+      var el = row ? row.querySelector('.prow__price') : null;
+      return el ? priceFromText(el.textContent) : 0;
+    }
+
+    var priceByWork = {};
+    Array.prototype.forEach.call(document.querySelectorAll('.prow__btn'), function (btn) {
+      priceByWork[btn.getAttribute('data-work')] = priceRow(btn);
+    });
+
+    /* Строки наряда получают цену из прайса при загрузке. Число, записанное
+       в разметке наряда, остаётся запасным показом для случая без скрипта. */
+    Array.prototype.forEach.call(boxes(), function (box) {
+      var price = priceByWork[box.getAttribute('data-w')];
+      if (!price) return;
+      box.value = String(price);
+      var cost = box.parentNode.querySelector('b');
+      if (cost) cost.textContent = number.format(price) + ' ₽';
+    });
 
     /* Срочное обслуживание дороже обычного на 20 % — надбавка из прайса. */
     function currentMultiplier() {
@@ -538,7 +558,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('.prow__btn'), function (btn) {
       btn.setAttribute('aria-pressed', 'false');
       btn.addEventListener('click', function () {
-        toggleFromPrice(btn.getAttribute('data-work'), Number(btn.getAttribute('data-price')));
+        var work = btn.getAttribute('data-work');
+        toggleFromPrice(work, priceByWork[work]);
       });
     });
 

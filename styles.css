@@ -207,6 +207,8 @@ input, textarea, button, select { font: inherit; color: inherit; }
   white-space: nowrap;   /* пункт меню не переносится: шапка выравнивается по одной строке */
 }
 .nav a:hover { color: var(--ink); border-bottom-color: var(--signal); }
+/* Телефон в меню: виден только там, где шапка уходит в бургер */
+.nav__tel { display: none; font-weight: 600; color: var(--ink); }
 
 .topbar__right {
   display: flex;
@@ -214,6 +216,22 @@ input, textarea, button, select { font: inherit; color: inherit; }
   gap: 1rem;
   flex-shrink: 0;
 }
+/* Телефон в шапке — настоящая ссылка на звонок: человек нажимает и набирает номер.
+   На узких экранах ссылка переезжает в меню — см. .nav__tel. */
+.topbar__tel {
+  display: inline-flex;
+  align-items: center;
+  padding: .7rem 1.05rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: .9375rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar__tel:hover { border-color: var(--signal); }
 .burger {
   display: none;
   flex-direction: column;
@@ -662,7 +680,10 @@ input, textarea, button, select { font: inherit; color: inherit; }
 .geartrain--foot .gt-gear--alt { stroke: var(--coolant-l); }
 .geartrain--foot .gt-gear--alt .gt-hub { fill: var(--coolant-l); opacity: .45; }
 
-/* ---------- мастера ---------- */
+/* ---------- мастера и отзывы ---------- */
+/* Оба блока убраны со страницы: имена мастеров и отзывы были выдуманы и поданы
+   как настоящие (приёмка, пункты 6 и 7). Стили оставлены, чтобы вернуть блоки
+   разметкой, когда появятся настоящие люди и настоящие отзывы. */
 
 .masters {
   display: grid;
@@ -922,6 +943,13 @@ input, textarea, button, select { font: inherit; color: inherit; }
 }
 .foot__nav a { text-decoration: none; color: #CFCBBF; }
 .foot__nav a:hover { color: var(--signal); }
+/* Дата публикации: её обновляют при каждой выкладке новой версии */
+.foot__date {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: .8125rem;
+  color: var(--steel-l);
+}
 .foot__legal {
   flex-basis: 100%;
   font-family: var(--f-text);
@@ -1058,6 +1086,7 @@ html.is-modal-open, html.is-modal-open body { overflow: hidden; }
   color: #241d05;
   font-weight: 600;
   font-size: 1rem;
+  text-decoration: none;
   cursor: pointer;
   box-shadow: 0 10px 24px -12px rgba(22, 32, 27, .75);
 }
@@ -1066,6 +1095,13 @@ html.is-modal-open, html.is-modal-open body { overflow: hidden; }
 
 @media (max-width: 1180px) {
   .callbar { display: inline-flex; }
+}
+
+/* До 1320 px шапка в строку не укладывается: пункты меню, телефон и две кнопки
+   вместе шире колонки. Из шапки уходит «Заказать звонок» — его место занимает
+   сам телефон, а окно звонка остаётся в первом экране и в контактах. */
+@media (max-width: 1320px) {
+  .topbar__right .btn--ghost { display: none; }
 }
 
 /* ---------- адаптив ---------- */
@@ -1104,6 +1140,8 @@ html.is-modal-open, html.is-modal-open body { overflow: hidden; }
   .topbar__in { position: relative; }
   .topbar__right { margin-inline-start: 0; }
   .topbar__right .btn { display: none; }
+  .topbar__tel { display: none; }
+  .nav__tel { display: block; }
 }
 
 @media (max-width: 620px) {
