@@ -15,17 +15,33 @@
 
 <a class="skip" href="#main">Перейти к содержанию</a>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="wrap topbar__in">
     <a class="brand" href="index.html" aria-label="Шестерёнка, автосервис — на главную">
       <span class="brand__gear" data-logo-gear aria-hidden="true"></span>
       <span class="brand__text">
         <span class="brand__name">Шестерёнка</span>
-        <span class="brand__sub">автосервис, Москва</span>
+        <span class="brand__sub">ремонт и обслуживание</span>
       </span>
     </a>
+
+    <nav class="nav" id="nav" aria-label="Разделы сайта">
+      <a class="nav__home" href="index.html">Главная</a>
+      <a href="uslugi.html">Услуги</a>
+      <a href="ceny.html">Цены</a>
+      <a href="o-nas.html">О нас</a>
+      <a href="otzyvy.html">Отзывы</a>
+      <a href="kontakty.html">Контакты</a>
+      <a class="nav__tel" href="tel:+74951201140">Позвонить: +7 (495) 120-11-40</a>
+    </nav>
+
     <div class="topbar__right">
-      <a class="btn btn--ghost btn--sm" href="index.html">Вернуться на сайт</a>
+      <a class="topbar__tel" href="tel:+74951201140">+7 (495) 120-11-40</a>
+      <button class="btn btn--ghost btn--sm" type="button" data-call-open>Заказать звонок</button>
+      <a class="btn btn--solid btn--sm" href="kontakty.html#booking">Записаться на ремонт</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </header>
@@ -157,21 +173,86 @@
   </section>
 </main>
 
+
+
 <footer class="foot">
+  <!-- Вторая передача: подвал закрывается заводской табличкой с шестернями -->
+  <div class="foot__train geartrain geartrain--foot" data-geartrain aria-hidden="true"></div>
   <div class="wrap foot__in">
     <div class="foot__brand">
       <span class="brand__gear" data-logo-gear aria-hidden="true"></span>
       <span>Автосервис «Шестерёнка»</span>
     </div>
     <nav class="foot__nav" aria-label="Подвал">
-      <a href="index.html#price">Прайс</a>
-      <a href="index.html#process">Как работаем</a>
-      <a href="index.html#faq">Вопросы</a>
+      <a href="index.html">Главная</a>
+      <a href="uslugi.html">Услуги</a>
+      <a href="ceny.html">Цены</a>
+      <a href="o-nas.html">О нас</a>
+      <a href="otzyvy.html">Отзывы</a>
+      <a href="kontakty.html">Контакты</a>
+      <a href="politika.html">Политика конфиденциальности</a>
     </nav>
-    <p class="foot__legal">Индивидуальный предприниматель Кузнецов Д. А. · ИНН 771234567890 · ОГРНИП 304771234500012 · Москва, Южнопортовая ул., 7, строение 2 · © 2026. Реквизиты на странице — образец для проверки вёрстки, перед публикацией подставьте настоящие.</p>
+    <p class="foot__date">Опубликовано 22 декабря 2026</p>
+    <p class="foot__legal">Индивидуальный предприниматель Кузнецов Д. А. · ИНН 771234567890 · ОГРНИП 304771234500012 · Москва, Южнопортовая ул., 7, строение 2 · © 2026. Реквизиты — образец для проверки вёрстки, перед публикацией подставьте настоящие. Цены, часы работы и условия взяты из прайса и регламента автосервиса.</p>
   </div>
 </footer>
 
+
+
+<!-- ============ ПОЗВОНИТЬ (узкие экраны) ============ -->
+<a class="callbar" href="tel:+74951201140">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.25 1z"/></svg>
+  Позвонить
+</a>
+
+<dialog class="modal" id="call-modal" aria-labelledby="call-modal-h">
+  <form class="modal__form" id="call-form" novalidate>
+    <div class="modal__head">
+      <h2 class="modal__h" id="call-modal-h">Заказать звонок</h2>
+      <button class="modal__close" type="button" data-call-close aria-label="Закрыть окно">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <p class="modal__sub">Перезвоним в рабочее время. Или позвоните сами: <a href="tel:+74951201140">+7 (495) 120-11-40</a>.</p>
+
+    <div class="field">
+      <label for="c-name">Как вас зовут</label>
+      <input id="c-name" name="name" type="text" autocomplete="name" required>
+      <p class="err" data-err="c-name" hidden>Напишите, как к вам обращаться</p>
+    </div>
+    <div class="field">
+      <label for="c-phone">Телефон</label>
+      <input id="c-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+      <p class="err" data-err="c-phone" hidden>Нужен номер из 10 цифр, чтобы перезвонить</p>
+    </div>
+    <div class="field">
+      <label for="c-comment">Что случилось <span class="field__opt">можно не заполнять</span></label>
+      <input id="c-comment" name="comment" type="text" placeholder="Стучит подвеска, горит «чек»" autocomplete="off">
+    </div>
+
+    <label class="agree">
+      <input type="checkbox" id="c-agree" required>
+      <span>Согласен на обработку персональных данных — имени, телефона и того, что я напишу про машину, — чтобы перезвонить по этой заявке. Заявку принимает приёмный адрес нашего сайта, оттуда она уходит сервису n8n и записывается в таблицу Google, поэтому данные могут храниться за пределами России. Согласие можно отозвать письмом на <a href="mailto:zakaz@shesterenka-avto.ru">zakaz@shesterenka-avto.ru</a>. Подробнее — в <a href="politika.html">политике конфиденциальности</a>.</span>
+    </label>
+    <p class="err" data-err="c-agree" hidden>Без этого согласия позвонить не сможем</p>
+    <p class="err" data-err="send" hidden></p>
+
+    <button class="btn btn--solid btn--wide" type="submit">Заказать звонок</button>
+  </form>
+
+  <div class="formok" id="call-ok" hidden>
+    <h3 class="formok__h">Заявка отправлена</h3>
+    <p id="call-ok-text">Перезвоним в рабочее время.</p>
+    <button class="btn btn--ghost btn--sm" type="button" data-call-close>Закрыть</button>
+  </div>
+</dialog>
+
 <script src="script.js"></script>
+</body>
+</html>
+
+</body>
+</html>
+
 </body>
 </html>

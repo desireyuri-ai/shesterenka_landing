@@ -816,4 +816,20 @@
     });
   })();
 
+  /* ---------- открытый раздел в меню ---------- */
+
+  /* Помечаем aria-current у ссылки на ту страницу, которая сейчас открыта.
+     Отдельного класса «активный» не заводим: разметка и вид не должны расходиться.
+     Адрес страницы берём из имени файла — сайт статичный, других примет у него нет. */
+  (function activeSection() {
+    var имя = (location.pathname.split('/').pop() || '').split('?')[0];
+    if (!имя || имя.indexOf('.') < 0) имя = 'index.html';   // открыт корень сайта — это главная
+
+    Array.prototype.forEach.call(document.querySelectorAll('.nav a, .foot__nav a'), function (a) {
+      var цель = (a.getAttribute('href') || '').split('#')[0];
+      if (!цель) return;                                    // ссылка внутри страницы — не раздел
+      if (цель === имя) a.setAttribute('aria-current', 'page');
+    });
+  })();
+
 })();

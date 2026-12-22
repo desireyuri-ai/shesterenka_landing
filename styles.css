@@ -1165,3 +1165,117 @@ html.is-modal-open, html.is-modal-open body { overflow: hidden; }
     animation-duration: .01ms !important;
   }
 }
+
+/* ---------- страницы сайта ---------- */
+
+/* Заголовок внутренней страницы: та же эмаль, что у первого экрана, но ниже —
+   он не должен спорить с содержимым. */
+.phead { padding-block: clamp(2.25rem, 5vw, 3.75rem); }
+
+/* «Главная» в меню нужна только там, где шапка уходит в бургер: на широких
+   экранах на главную ведёт логотип. */
+.nav__home { display: none; }
+
+/* Открытый раздел помечает aria-current — разметка и вид не расходятся,
+   отдельного класса «активный» не заводим. Жёлтый здесь линия, а не текст. */
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--signal);
+  font-weight: 600;
+}
+
+/* Карточки «что делаем» на главной — три ссылки на страницу услуг */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem 1.35rem 1.45rem;
+  background: var(--paper-hi);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--coolant);
+  text-decoration: none;
+}
+.card:hover { border-top-color: var(--signal); }
+.card__h { font-family: var(--f-display); font-size: 1.15rem; font-weight: 500; }
+.card__p { margin-top: .55rem; font-size: .9375rem; color: var(--ink-2); }
+.card__go {
+  align-self: flex-start;   /* ссылка тянется по тексту, а не по всей карточке */
+  margin-top: auto;         /* и стоит на одной высоте во всех трёх карточках */
+  padding-top: 1.1rem;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--coolant-2);
+  border-bottom: 1px solid var(--rule);
+}
+.card:hover .card__go { color: var(--signal-d); border-bottom-color: var(--signal-d); }
+
+/* Ряд кнопок на страницах: там, где кнопки стоят вне первого экрана */
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+/* Карточка записи в первом экране: та же бумага, что у заказ-наряда */
+.wo__list { display: grid; gap: .85rem; margin-top: 1.15rem; }
+.wo__list span { display: block; font-size: .8125rem; color: var(--steel); }
+.wo__list b { font-weight: 600; font-size: .9375rem; }
+.wo__list b a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.wo__list b a:hover { color: var(--signal-d); border-bottom-color: var(--signal-d); }
+.wo--cta .btn--wide + .btn--wide { margin-top: .6rem; }
+/* Внутри бумажных карточек (карточка записи, заказ-наряд, форма) правило тёмной
+   секции не подходит: там светлая надпись попала бы на светлый фон. */
+.section--dark .wo .btn--ghost,
+.section--dark .formbox .btn--ghost { color: var(--ink); }
+
+/* Прайс рядом с заказ-нарядом: наряд остаётся на виду, пока листают прайс */
+.price-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+.price-split .groups { grid-template-columns: 1fr; }
+.price-split .wo { position: sticky; top: 1rem; }
+
+/* «Отзывов пока нет»: пустое место говорим прямо, а не заполняем образцами */
+.empty-note {
+  max-width: 68ch;
+  padding: 1.35rem 1.5rem;
+  background: var(--signal-tint);
+  border-left: 4px solid var(--signal-d);
+}
+.empty-note__h { font-family: var(--f-display); font-size: 1.15rem; font-weight: 500; }
+.empty-note p { margin-top: .6rem; font-size: .9375rem; color: var(--ink-2); }
+
+/* Схема проезда: рисуем сами — сторонних карт на странице быть не может */
+.route-map { margin-top: 1.75rem; }
+.route-map svg { width: 100%; height: auto; }
+.route-map text { font-family: var(--f-text); font-size: 13px; fill: var(--ink); }
+.route-map .rm-road { fill: var(--steel-l); }
+.route-map .rm-road-line { stroke: var(--paper); stroke-width: 2; stroke-dasharray: 12 12; }
+.route-map .rm-block { fill: var(--paper); stroke: var(--rule); stroke-width: 1.5; }
+.route-map .rm-block-note { fill: var(--steel); font-size: 12px; }
+.route-map .rm-path { stroke: var(--signal-d); stroke-width: 2.5; stroke-dasharray: 6 6; }
+.route-map .rm-gate { fill: var(--signal-l); stroke: var(--signal-d); stroke-width: 2; }
+.route-map .rm-you { fill: var(--coolant-2); }
+.route-map .rm-you-name { fill: var(--coolant-2); font-size: 12px; }
+.route-map .rm-note { fill: var(--steel); font-size: 12px; }
+
+/* ---------- страницы сайта: адаптив ---------- */
+
+@media (max-width: 1180px) {
+  .nav__home { display: block; }
+}
+
+@media (max-width: 1080px) {
+  .price-split { grid-template-columns: 1fr; }
+  .price-split .wo { position: static; max-width: 620px; }
+  .cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .actions .btn { width: 100%; }
+  .card { padding: 1.15rem 1.15rem 1.3rem; }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://desireyuri-ai.github.io/shesterenka_landing/sitemap.xml
