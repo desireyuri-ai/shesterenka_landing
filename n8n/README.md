@@ -47,7 +47,7 @@ https://docs.google.com/spreadsheets/d/ЭТО_ИДЕНТИФИКАТОР/edit
 **5. Включить воркфлоу.** Переключатель `Active` в правом верхнем углу — **это обязательно**. Пока воркфлоу неактивен, работает только тестовый адрес `/webhook-test/…`, а сайт стучится на рабочий `/webhook/shesterenka-lead`. Активировав, нажмите на узел `Заявка с сайта` и проверьте, что в поле `Production URL` стоит именно
 
 ```
-https://rasa7535.app.n8n.cloud/webhook/shesterenka-lead
+https://charisma7535.app.n8n.cloud/webhook/shesterenka-lead
 ```
 
 Если адрес другой (другое имя пути), поправьте его в трёх местах: в узле вебхука, в константе `LEAD_ENDPOINT` в начале `script.js` и в `connect-src` в шапке `index.html`.

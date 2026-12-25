@@ -30,7 +30,7 @@
      сегодняшняя беда. */
   var LEAD_OWN_PATH = '/api/lead';
   var LEAD_PROXY = 'https://shesterenkalanding.vercel.app/api/lead';
-  var LEAD_ENDPOINT = 'https://rasa7535.app.n8n.cloud/webhook/shesterenka-lead';
+  var LEAD_ENDPOINT = 'https://charisma7535.app.n8n.cloud/webhook/shesterenka-lead';
 
   /* Адреса по порядку — но не все сразу. Свой путь не поставить на странице,
      открытой файлом: он превратился бы в `file:///api/lead` и не дошёл бы

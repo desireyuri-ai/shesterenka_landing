@@ -20,7 +20,7 @@
    только после настоящего ответа сервиса.
    ============================================================ */
 
-var LEAD_ENDPOINT = 'https://rasa7535.app.n8n.cloud/webhook/shesterenka-lead';
+var LEAD_ENDPOINT = 'https://charisma7535.app.n8n.cloud/webhook/shesterenka-lead';
 
 /* Сколько ждём сервис приёма. Столько же, сколько страница ждёт ответ
    прослойки: тянуть дольше, чем готов ждать человек, смысла нет. */
