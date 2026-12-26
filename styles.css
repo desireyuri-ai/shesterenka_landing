@@ -167,7 +167,10 @@ input, textarea, button, select { font: inherit; color: inherit; }
 .topbar__in {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  /* Интервалы шапки поджаты, чтобы семь пунктов меню укладывались в одну
+     строку: с прежними 1.25/1.15rem содержимое выходило за контейнер на
+     20 px даже на широких экранах. Проверено замером на 1181–1920 px. */
+  gap: 1rem;
   min-height: 76px;
 }
 
@@ -195,7 +198,7 @@ input, textarea, button, select { font: inherit; color: inherit; }
 
 .nav {
   display: flex;
-  gap: 1.15rem;
+  gap: .85rem;
   margin-inline-start: auto;
   font-size: .9375rem;
 }
