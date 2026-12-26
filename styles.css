@@ -624,6 +624,41 @@ input, textarea, button, select { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
+/* ---------- ведомость работ (страницы отдельных работ) ----------
+   Настоящая таблица: работа, цена за работу, номер пункта прайса. Бирюза
+   здесь — оформление (линейка шапки), жёлтого нет вовсе: он про действие. */
+
+.tabl {
+  width: 100%;
+  max-width: 74ch;
+  border-collapse: collapse;
+  background: var(--paper-hi);
+  border: 1px solid var(--rule);
+}
+.tabl__cap {
+  padding: .75rem 1rem;
+  text-align: left;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+}
+.tabl th,
+.tabl td {
+  padding: .8rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+.tabl thead th {
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--steel);
+  border-bottom: 2px solid var(--coolant);
+}
+.tabl tbody tr:last-child td { border-bottom: 0; }
+.tabl__num { text-align: right; white-space: nowrap; }
+
 /* ---------- процесс ---------- */
 
 .steps {
@@ -994,6 +1029,9 @@ input, textarea, button, select { font: inherit; color: inherit; }
   left: 0;
   color: var(--signal-d);
 }
+/* По эмали и бирюзе тёмно-жёлтый даёт 1,6:1 — на тёмном работает сигнальный. */
+.section--dark .doc li::before,
+.section--teal .doc li::before { color: var(--signal); }
 .doc__back {
   margin-top: 2.5rem;
   padding-top: 1rem;
@@ -1156,7 +1194,27 @@ html.is-modal-open, html.is-modal-open body { overflow: hidden; }
   .hero__watermark { display: none; }
   .wo { box-shadow: 8px 8px 0 rgba(0, 0, 0, .22); }
   .master__ava { width: 46px; height: 46px; font-size: .8125rem; }
+  /* Ведомость на узком экране разбирается в карточки: подпись столбца
+     приходит из data-k, шапка таблицы прячется. */
+  .tabl__cap { padding: .6rem .8rem; }
+  .tabl thead { display: none; }
+  .tabl tbody tr { display: block; border-bottom: 1px solid var(--rule); }
+  .tabl tbody tr:last-child { border-bottom: 0; }
+  .tabl td {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .35rem .8rem;
+    border-bottom: 0;
+  }
+  .tabl td::before {
+    content: attr(data-k);
+    flex: none;
+    font-size: .8125rem;
+    color: var(--steel);
+  }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
