@@ -198,7 +198,7 @@ input, textarea, button, select { font: inherit; color: inherit; }
 
 .nav {
   display: flex;
-  gap: .85rem;
+  gap: .7rem;   /* впритык: со стрелкой у «Услуг» шапка переставала укладываться — см. design.md */
   margin-inline-start: auto;
   font-size: .9375rem;
 }
@@ -212,6 +212,64 @@ input, textarea, button, select { font: inherit; color: inherit; }
 .nav a:hover { color: var(--ink); border-bottom-color: var(--signal); }
 /* Телефон в меню: виден только там, где шапка уходит в бургер */
 .nav__tel { display: none; font-weight: 600; color: var(--ink); }
+
+/* ---------- выпадающее меню «Услуги» ---------- */
+
+/* Шесть страниц отдельных работ в шапку не влезают: двенадцать пунктов
+   в строку не уложатся. Они раскрываются из пункта «Услуги». Раскрытие —
+   по нажатию, а не по наведению: на телефоне наведения нет, а по нажатию
+   работает и с клавиатуры, и пальцем. */
+.ndrop { position: relative; }
+.ndrop__sum {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .35rem 0;
+  color: var(--ink-2);
+  font-size: inherit;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  list-style: none;
+}
+.ndrop__sum::-webkit-details-marker { display: none; }
+.ndrop__sum:hover { color: var(--ink); border-bottom-color: var(--signal); }
+.ndrop__arrow {
+  width: 0; height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+}
+.ndrop[open] .ndrop__arrow { transform: rotate(180deg); }
+/* Список открывается поверх страницы: бумага заказ-наряда с бирюзовой
+   линейкой — тот же приём, что у ведомости работ. Скруглений нет. */
+.ndrop__sub {
+  position: absolute;
+  top: calc(100% + .45rem);
+  left: -.9rem;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 15.5rem;
+  padding: .3rem 0;
+  background: var(--paper-hi);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--coolant);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .18);
+}
+.ndrop__sub a { padding: .5rem .9rem; border-bottom: 0; }
+.ndrop__sub a:hover { background: var(--signal-tint); color: var(--ink); }
+/* Открытая сейчас страница помечена aria-current и в подменю: та же жёлтая
+   подложка, что у наведения, — человек видит, где он. */
+.ndrop__sub a[aria-current="page"] {
+  background: var(--signal-tint);
+  color: var(--ink);
+  border-bottom: 0;
+  font-weight: 600;
+}
+/* Открыта страница работы — сам пункт «Услуги» тоже помечается. */
+.ndrop__sum[aria-current] { color: var(--ink); border-bottom-color: var(--signal); font-weight: 600; }
 
 .topbar__right {
   display: flex;
@@ -1183,6 +1241,24 @@ html.is-modal-open, html.is-modal-open body { overflow: hidden; }
   .topbar__right .btn { display: none; }
   .topbar__tel { display: none; }
   .nav__tel { display: block; }
+  /* В бургере подменю раскрывается на месте и никуда не уезжает:
+     выпадающий поверх страницы список здесь только мешал бы. */
+  .ndrop__sum {
+    padding: .8rem 0;
+    font-size: 1.0625rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .ndrop__sub {
+    position: static;
+    min-width: 0;
+    padding: 0 0 .3rem .9rem;
+    background: none;
+    border: 0;
+    border-left: 2px solid var(--coolant-l);
+    box-shadow: none;
+  }
+  .ndrop__sub a { padding: .55rem 0; border-bottom: 1px solid var(--rule-soft); }
+  .ndrop__sub a:last-child { border-bottom: 0; }
 }
 
 @media (max-width: 620px) {

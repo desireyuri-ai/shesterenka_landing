@@ -816,6 +816,33 @@
     });
   })();
 
+  /* ---------- выпадающее меню «Услуги» ---------- */
+
+  /* Раскрывает и закрывает его сам <details> — и по нажатию, и с клавиатуры.
+     Чего браузер не умеет: закрывать список по нажатию мимо него и по Escape.
+     Первое нужно, чтобы список не висел открытым; второе — чтобы с клавиатуры
+     можно было уйти, не тыкая вслепую. Возвращаем фокус на пункт меню. */
+  (function dropdown() {
+    var списки = document.querySelectorAll('[data-drop]');
+    if (!списки.length) return;
+
+    document.addEventListener('click', function (e) {
+      Array.prototype.forEach.call(списки, function (д) {
+        if (!д.contains(e.target)) д.open = false;
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      Array.prototype.forEach.call(списки, function (д) {
+        if (!д.open) return;
+        д.open = false;
+        var пункт = д.querySelector('summary');
+        if (пункт) пункт.focus();
+      });
+    });
+  })();
+
   /* ---------- открытый раздел в меню ---------- */
 
   /* Помечаем aria-current у ссылки на ту страницу, которая сейчас открыта.
@@ -829,6 +856,13 @@
       var цель = (a.getAttribute('href') || '').split('#')[0];
       if (!цель) return;                                    // ссылка внутри страницы — не раздел
       if (цель === имя) a.setAttribute('aria-current', 'page');
+    });
+
+    /* Открыта страница работы — помечаем и сам пункт «Услуги», иначе в шапке
+       не видно, что человек внутри этого раздела. */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-drop]'), function (д) {
+      var пункт = д.querySelector('summary');
+      if (пункт && д.querySelector('a[aria-current="page"]')) пункт.setAttribute('aria-current', 'true');
     });
   })();
 
