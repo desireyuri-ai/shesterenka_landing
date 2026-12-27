@@ -828,7 +828,10 @@
 
     document.addEventListener('click', function (e) {
       Array.prototype.forEach.call(списки, function (д) {
-        if (!д.contains(e.target)) д.open = false;
+        /* Закрываем и по клику мимо, и по клику на ссылку внутри: иначе
+           раскрытый список остаётся висеть поверх страницы после перехода. */
+        var поСсылке = e.target.closest && e.target.closest('a');
+        if (!д.contains(e.target) || поСсылке) д.open = false;
       });
     });
 
@@ -840,6 +843,33 @@
         var пункт = д.querySelector('summary');
         if (пункт) пункт.focus();
       });
+    });
+  })();
+
+  /* ---------- ссылки с якорем на этой же странице ---------- */
+
+  /* Если якорь в адресе уже стоит, браузер по такому клику ничего не делает:
+     человек нажимает «Тормоза» в меню и остаётся там, где стоял, — а если он
+     перед этим прокрутил вверх, видит начало страницы, то есть весь список
+     услуг вместо раздела. Считаем адрес сами и прокручиваем к разделу. */
+  (function anchorLinks() {
+    var текущая = (location.pathname.split('/').pop() || 'index.html');
+
+    document.addEventListener('click', function (e) {
+      var сс = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!сс) return;
+
+      var части = (сс.getAttribute('href') || '').split('#');
+      if (части.length < 2 || !части[1]) return;           // не якорь — пусть браузер решает сам
+      var файл = части[0].split('/').pop() || текущая;
+      if (файл !== текущая) return;                        // другая страница — браузер сам перейдёт и прокрутит
+
+      var цель = document.getElementById(части[1]);
+      if (!цель) return;
+
+      e.preventDefault();
+      цель.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', '#' + части[1]);
     });
   })();
 
