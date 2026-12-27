@@ -178,6 +178,7 @@
         <summary class="ndrop__sum">Услуги<span class="ndrop__arrow" aria-hidden="true"></span></summary>
         <div class="ndrop__sub">
           <a href="uslugi.html">Все работы — страница «Услуги»</a>
+          <a href="uslugi.html#tormoza">Тормоза</a>
           <a href="to.html">ТО</a>
           <a href="remen-grm.html">Ремень ГРМ</a>
           <a href="diagnostika.html">Диагностика</a>
@@ -185,7 +186,6 @@
           <a href="shinomontazh.html">Шиномонтаж</a>
         </div>
       </details>
-      <a href="tormoza.html">Тормоза</a>
       <a href="ceny.html">Цены</a>
       <a href="o-nas.html">О нас</a>
       <a href="otzyvy.html">Отзывы</a>
@@ -262,18 +262,52 @@
   </section>
 
   <!-- ============ ТОРМОЗА ============ -->
+  <!-- У тормозов своей страницы нет: их ведомость, условия и гарантия стоят
+       здесь, в разделе группы. Так их видно сразу, а не через лишний переход. -->
   <section class="section" id="tormoza">
     <div class="wrap">
       <div class="shead">
         <h2 class="shead__h">Тормоза</h2>
+        <p class="shead__meta">Названия работ и цены — как в прайсе, с номерами пунктов</p>
       </div>
 
+      <table class="tabl">
+        <caption class="tabl__cap">Цены — за работу. Стоимость запчастей оплачивается отдельно (пункт 12 прайса).</caption>
+        <thead>
+          <tr>
+            <th scope="col">Работа</th>
+            <th scope="col">Цена за работу</th>
+            <th scope="col">Пункт прайса</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-k="Работа">Замена тормозных колодок (передних)</td>
+            <td data-k="Цена за работу" class="tabl__num">3 500 ₽</td>
+            <td data-k="Пункт прайса" class="tabl__num">5</td>
+          </tr>
+          <tr>
+            <td data-k="Работа">Замена тормозных дисков</td>
+            <td data-k="Цена за работу" class="tabl__num">6 500 ₽</td>
+            <td data-k="Пункт прайса" class="tabl__num">6</td>
+          </tr>
+        </tbody>
+      </table>
+
       <div class="doc">
+        <p>Задних тормозных колодок в прайсе нет — стоимость подтвердит мастер.</p>
+        <h3>Условия</h3>
         <ul>
-          <li>Замена тормозных колодок (передних)</li>
-          <li>Замена тормозных дисков</li>
+          <li>Стоимость запчастей оплачивается отдельно.</li>
+          <li>Срочное обслуживание оплачивается с наценкой 20 %.</li>
         </ul>
-        <p>Цены и условия по этим работам — на странице <a href="tormoza.html">«Тормоза»</a>.</p>
+        <h3>Гарантия</h3>
+        <ul>
+          <li>На выполненные работы — гарантия 6 месяцев.</li>
+          <li>На запасные части действует гарантия производителя.</li>
+          <li>Если неисправность связана с нашей работой, устраняем её по гарантии бесплатно.</li>
+        </ul>
+        <p>Записаться на тормоза — в <a href="kontakty.html#booking">форме записи</a>.</p>
       </div>
     </div>
   </section>
@@ -422,7 +456,6 @@
     <nav class="foot__nav" aria-label="Подвал">
       <a href="index.html">Главная</a>
       <a href="uslugi.html">Услуги</a>
-      <a href="tormoza.html">Тормоза</a>
       <a href="to.html">ТО</a>
       <a href="remen-grm.html">Ремень ГРМ</a>
       <a href="diagnostika.html">Диагностика</a>

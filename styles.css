@@ -1077,6 +1077,14 @@ input, textarea, button, select { font: inherit; color: inherit; }
   font-weight: 500;
   font-size: 1.22rem;
 }
+/* Подзаголовок внутри раздела: так устроен раздел «Тормоза» на «Услугах» —
+   у него своя ведомость, условия и гарантия, а не только список работ. */
+.doc h3 {
+  margin: 1.7rem 0 .55rem;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 1.05rem;
+}
 .doc p { margin: 0 0 .7rem; }
 .doc ul { margin: 0 0 .8rem; }
 .doc li {
