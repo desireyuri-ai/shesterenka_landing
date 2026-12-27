@@ -818,30 +818,48 @@
 
   /* ---------- выпадающее меню «Услуги» ---------- */
 
-  /* Раскрывает и закрывает его сам <details> — и по нажатию, и с клавиатуры.
-     Чего браузер не умеет: закрывать список по нажатию мимо него и по Escape.
-     Первое нужно, чтобы список не висел открытым; второе — чтобы с клавиатуры
-     можно было уйти, не тыкая вслепую. Возвращаем фокус на пункт меню. */
+  /* Список работ раскрывает кнопка-стрелка рядом с пунктом «Услуги»: сам пункт
+     теперь ссылка на страницу, и открывать по нему список нельзя — человек
+     пойдёт за списком и не попадёт на страницу.
+
+     Кроме раскрытия нужны две мелочи: закрывать список по нажатию мимо него —
+     чтобы он не висел открытым, — и по Escape, чтобы с клавиатуры можно было
+     уйти, не тыкая вслепую. После Escape возвращаем фокус на стрелку. */
   (function dropdown() {
     var списки = document.querySelectorAll('[data-drop]');
     if (!списки.length) return;
+
+    function закрыть(д) {
+      д.classList.remove('is-open');
+      var к = д.querySelector('[data-drop-btn]');
+      if (к) к.setAttribute('aria-expanded', 'false');
+    }
+
+    Array.prototype.forEach.call(списки, function (д) {
+      var к = д.querySelector('[data-drop-btn]');
+      if (!к) return;
+      к.addEventListener('click', function () {
+        var откр = д.classList.toggle('is-open');
+        к.setAttribute('aria-expanded', String(откр));
+      });
+    });
 
     document.addEventListener('click', function (e) {
       Array.prototype.forEach.call(списки, function (д) {
         /* Закрываем и по клику мимо, и по клику на ссылку внутри: иначе
            раскрытый список остаётся висеть поверх страницы после перехода. */
         var поСсылке = e.target.closest && e.target.closest('a');
-        if (!д.contains(e.target) || поСсылке) д.open = false;
+        if (!д.contains(e.target) || поСсылке) закрыть(д);
       });
     });
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' && e.key !== 'Esc') return;
       Array.prototype.forEach.call(списки, function (д) {
-        if (!д.open) return;
-        д.open = false;
-        var пункт = д.querySelector('summary');
-        if (пункт) пункт.focus();
+        if (!д.classList.contains('is-open')) return;
+        закрыть(д);
+        var стрелка = д.querySelector('[data-drop-btn]');
+        if (стрелка) стрелка.focus();
       });
     });
   })();
@@ -952,15 +970,19 @@
     if (!имя || имя.indexOf('.') < 0) имя = 'index.html';   // открыт корень сайта — это главная
 
     Array.prototype.forEach.call(document.querySelectorAll('.nav a, .foot__nav a'), function (a) {
-      var цель = (a.getAttribute('href') || '').split('#')[0];
-      if (!цель) return;                                    // ссылка внутри страницы — не раздел
+      var адрес = a.getAttribute('href') || '';
+      /* Ссылка на раздел внутри страницы («uslugi.html#tormoza») — не отдельный
+         раздел: иначе открытая страница «Услуги» помечалась бы ещё и как «Тормоза». */
+      if (!адрес || адрес.indexOf('#') >= 0) return;
+      var цель = адрес.split('?')[0];
+      if (!цель) return;
       if (цель === имя) a.setAttribute('aria-current', 'page');
     });
 
     /* Открыта страница работы — помечаем и сам пункт «Услуги», иначе в шапке
        не видно, что человек внутри этого раздела. */
     Array.prototype.forEach.call(document.querySelectorAll('[data-drop]'), function (д) {
-      var пункт = д.querySelector('summary');
+      var пункт = д.querySelector('.ndrop__sum');
       if (пункт && д.querySelector('a[aria-current="page"]')) пункт.setAttribute('aria-current', 'true');
     });
   })();

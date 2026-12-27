@@ -219,7 +219,7 @@ input, textarea, button, select { font: inherit; color: inherit; }
    в строку не уложатся. Они раскрываются из пункта «Услуги». Раскрытие —
    по нажатию, а не по наведению: на телефоне наведения нет, а по нажатию
    работает и с клавиатуры, и пальцем. */
-.ndrop { position: relative; }
+.ndrop { position: relative; display: inline-flex; align-items: center; }
 .ndrop__sum {
   display: inline-flex;
   align-items: center;
@@ -231,17 +231,30 @@ input, textarea, button, select { font: inherit; color: inherit; }
   white-space: nowrap;
   border-bottom: 2px solid transparent;
   cursor: pointer;
-  list-style: none;
 }
-.ndrop__sum::-webkit-details-marker { display: none; }
 .ndrop__sum:hover { color: var(--ink); border-bottom-color: var(--signal); }
+/* Стрелка — настоящая кнопка: раскрывает список работ вниз. */
 .ndrop__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.ndrop__arrow::before {
+  content: "";
   width: 0; height: 0;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
   border-top: 5px solid currentColor;
 }
-.ndrop[open] .ndrop__arrow { transform: rotate(180deg); }
+.ndrop__arrow:hover { color: var(--ink); }
+.ndrop.is-open .ndrop__arrow::before { transform: rotate(180deg); }
 /* Список открывается поверх страницы: бумага заказ-наряда с бирюзовой
    линейкой — тот же приём, что у ведомости работ. Скруглений нет. */
 .ndrop__sub {
@@ -249,7 +262,7 @@ input, textarea, button, select { font: inherit; color: inherit; }
   top: calc(100% + .45rem);
   left: -.9rem;
   z-index: 30;
-  display: flex;
+  display: none;
   flex-direction: column;
   min-width: 15.5rem;
   padding: .3rem 0;
@@ -258,6 +271,7 @@ input, textarea, button, select { font: inherit; color: inherit; }
   border-top: 3px solid var(--coolant);
   box-shadow: 0 12px 26px rgba(0, 0, 0, .18);
 }
+.ndrop.is-open .ndrop__sub { display: flex; }
 .ndrop__sub a { padding: .5rem .9rem; border-bottom: 0; }
 .ndrop__sub a:hover { background: var(--signal-tint); color: var(--ink); }
 /* Открытая сейчас страница помечена aria-current и в подменю: та же жёлтая
@@ -1241,15 +1255,17 @@ html.is-modal-open, html.is-modal-open body { overflow: hidden; }
   .topbar__right .btn { display: none; }
   .topbar__tel { display: none; }
   .nav__tel { display: block; }
-  /* В бургере подменю раскрывается на месте и никуда не уезжает:
-     выпадающий поверх страницы список здесь только мешал бы. */
+  /* В бургере список работ виден сразу, без раскрытия: отдельная кнопка-стрелка
+     здесь только мешала бы. Работы стоят на месте и никуда не уезжают. */
   .ndrop__sum {
     padding: .8rem 0;
     font-size: 1.0625rem;
     border-bottom: 1px solid var(--rule-soft);
   }
+  .ndrop__arrow { display: none; }
   .ndrop__sub {
     position: static;
+    display: flex;
     min-width: 0;
     padding: 0 0 .3rem .9rem;
     background: none;
