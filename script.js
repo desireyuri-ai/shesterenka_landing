@@ -868,9 +868,36 @@
       if (!цель) return;
 
       e.preventDefault();
-      цель.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      history.replaceState(null, '', '#' + части[1]);
+      прокрутитьК(цель, reduce ? 'auto' : 'smooth');
+      try { history.replaceState(null, '', '#' + части[1]); } catch (е) { /* старый браузер — не беда */ }
     });
+  })();
+
+  /* Прокрутка к разделу. Параметры объекта понимают не все браузеры, поэтому
+     есть запасной путь — простой scrollIntoView(true). */
+  function прокрутитьК(элемент, поведение) {
+    try {
+      элемент.scrollIntoView({ behavior: поведение || 'auto', block: 'start' });
+    } catch (е) {
+      элемент.scrollIntoView(true);
+    }
+  }
+
+  /* ---------- якорь при открытии страницы ---------- */
+
+  /* Часть браузеров (Safari на iPhone — точно) не прокручивает к якорю при
+     переходе с другой страницы, а показывает начало: человек нажимает
+     «Тормоза» и видит весь список услуг. Прокручиваем сами — сразу и ещё раз
+     после загрузки, когда высоты уже посчитаны с учётом шрифтов. */
+  (function anchorOnLoad() {
+    var я = (location.hash || '').replace('#', '');
+    if (!я) return;
+    var цель = document.getElementById(я);
+    if (!цель) return;
+
+    var прокрутить = function () { прокрутитьК(цель, 'auto'); };
+    прокрутить();
+    window.addEventListener('load', function () { setTimeout(прокрутить, 60); });
   })();
 
   /* ---------- открытый раздел в меню ---------- */
