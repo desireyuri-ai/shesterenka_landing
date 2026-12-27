@@ -198,7 +198,7 @@ input, textarea, button, select { font: inherit; color: inherit; }
 
 .nav {
   display: flex;
-  gap: .7rem;   /* впритык: со стрелкой у «Услуг» шапка переставала укладываться — см. design.md */
+  gap: .85rem;   /* впритык: см. design.md, «Шапка в одну строку» */
   margin-inline-start: auto;
   font-size: .9375rem;
 }
