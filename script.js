@@ -885,11 +885,83 @@
       var цель = document.getElementById(части[1]);
       if (!цель) return;
 
+      /* Раздел страницы «Услуги» открывается не прокруткой, а показом одной
+         работы: остальные при этом прячутся — см. показатьРаздел. */
+      if (цель.hasAttribute('data-razdel') && показатьРаздел(части[1])) {
+        e.preventDefault();
+        try { history.replaceState(null, '', '#' + части[1]); } catch (е) { /* старый браузер — не беда */ }
+        return;
+      }
+
       e.preventDefault();
       довестиДо(цель, reduce ? 'auto' : 'smooth');
       try { history.replaceState(null, '', '#' + части[1]); } catch (е) { /* старый браузер — не беда */ }
     });
   })();
+
+  /* ---------- разделы страницы «Услуги» ---------- */
+
+  /* Человек идёт по ссылке «Тормоза» и хочет видеть тормоза, а не весь перечень
+     работ. Поэтому выбранный раздел показывается один, остальные прячутся, а под
+     шапкой появляется полоса со ссылками на другие работы и на полный список.
+     В полном виде страницы полосы нет: она повторяла бы заголовки разделов.
+     Возвращает true, если такой раздел на странице есть. */
+  function показатьРаздел(имя) {
+    var разделы = document.querySelectorAll('[data-razdel]');
+    if (!разделы.length) return false;
+    if (имя && !document.querySelector('[data-razdel="' + имя + '"]')) return false;
+
+    Array.prototype.forEach.call(разделы, function (с) {
+      с.hidden = !!имя && с.getAttribute('data-razdel') !== имя;
+    });
+
+    var полоса = document.getElementById('raboty');
+    if (полоса) {
+      полоса.hidden = !имя;
+      Array.prototype.forEach.call(полоса.querySelectorAll('a[href*="#"]'), function (а) {
+        var я = а.getAttribute('href').split('#')[1] || '';
+        if (я === имя) а.setAttribute('aria-current', 'true');
+        else а.removeAttribute('aria-current');
+      });
+    }
+
+    /* Вступление рассказывает про всю страницу — при одном разделе оно лишнее. */
+    var вступление = document.querySelector('.phead');
+    if (вступление) вступление.hidden = !!имя;
+
+    /* Ставим страницу на начало. Одного раза мало: браузер ещё сам прокручивает
+       к якорю, и это случается позже — тогда полоса со ссылками уезжает вверх,
+       за край экрана. Поэтому повторяем после загрузки. */
+    function вверх() { window.scrollTo(0, 0); }
+    вверх();
+    window.addEventListener('load', function () { setTimeout(вверх, 80); });
+    setTimeout(вверх, 150);
+    return true;
+  }
+
+  /* «Показать все работы» возвращает полный список, не перезагружая страницу. */
+  (function полосаРазделов() {
+    var полоса = document.getElementById('raboty');
+    if (!полоса) return;
+
+    полоса.addEventListener('click', function (e) {
+      var сс = e.target.closest ? e.target.closest('a.raboty__all') : null;
+      if (!сс) return;
+      e.preventDefault();
+      показатьРаздел(null);
+      try { history.replaceState(null, '', location.pathname); } catch (е) { /* не беда */ }
+    });
+  })();
+
+  /* Адрес сменился без перезагрузки — например, кнопкой «назад». Страницу тогда
+     никто не перечитывает, и раздел переключаем сами. */
+  window.addEventListener('hashchange', function () {
+    var я = (location.hash || '').replace('#', '');
+    if (!я) { показатьРаздел(null); return; }
+    if (показатьРаздел(я)) return;
+    var цель = document.getElementById(я);
+    if (цель) довестиДо(цель, 'auto');
+  });
 
   /* Прокрутка к разделу. Параметры объекта понимают не все браузеры, поэтому
      есть запасной путь — простой scrollIntoView(true). */
@@ -947,6 +1019,11 @@
   (function anchorOnLoad() {
     var я = (location.hash || '').replace('#', '');
     if (!я) return;
+
+    /* На «Услугах» якорь — это раздел работ: показываем только его, а не весь
+       перечень. Прокручивать тогда нечего. */
+    if (показатьРаздел(я)) return;
+
     var цель = document.getElementById(я);
     if (!цель) return;
 

@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Диагностика, плановое обслуживание, ремонт и шиномонтаж: что входит в работу, сколько занимает и от чего зависит цена.">
 <meta name="twitter:image" content="https://desireyuri-ai.github.io/shesterenka_landing/og.png">
 <meta name="twitter:image:alt" content="Автосервис «Шестерёнка»: сначала смета, потом ремонт">
-<link rel="stylesheet" href="styles.css?v=6f5ad1b2">
+<link rel="stylesheet" href="styles.css?v=15ff0dd6">
 
 <script type="application/ld+json">
 {
@@ -215,8 +215,19 @@
   </div>
 </section>
 
+<nav class="raboty" id="raboty" aria-label="Разделы работ" hidden>
+  <div class="wrap raboty__in">
+    <a href="uslugi.html#diagnostika">Диагностика</a>
+    <a href="uslugi.html#to">ТО</a>
+    <a href="uslugi.html#tormoza">Тормоза</a>
+    <a href="uslugi.html#grm">Ремень ГРМ</a>
+    <a href="uslugi.html#konditsioner">Кондиционер</a>
+    <a href="uslugi.html#shinomontazh">Шиномонтаж</a>
+    <a class="raboty__all" href="uslugi.html">Показать все работы</a>
+  </div>
+</nav>
   <!-- ============ ДИАГНОСТИКА ============ -->
-  <section class="section" id="diagnostika">
+  <section class="section" id="diagnostika" data-razdel="diagnostika">
     <div class="wrap">
       <div class="shead">
         <h2 class="shead__h">Диагностика</h2>
@@ -240,7 +251,7 @@
   </section>
 
   <!-- ============ ТО ============ -->
-  <section class="section" id="to">
+  <section class="section" id="to" data-razdel="to">
     <div class="wrap">
       <div class="shead">
         <h2 class="shead__h">ТО</h2>
@@ -264,7 +275,7 @@
   <!-- ============ ТОРМОЗА ============ -->
   <!-- У тормозов своей страницы нет: их ведомость, условия и гарантия стоят
        здесь, в разделе группы. Так их видно сразу, а не через лишний переход. -->
-  <section class="section" id="tormoza">
+  <section class="section" id="tormoza" data-razdel="tormoza">
     <div class="wrap">
       <div class="shead">
         <h2 class="shead__h">Тормоза</h2>
@@ -304,7 +315,7 @@
   </section>
 
   <!-- ============ ГРМ ============ -->
-  <section class="section" id="grm">
+  <section class="section" id="grm" data-razdel="grm">
     <div class="wrap">
       <div class="shead">
         <h2 class="shead__h">ГРМ</h2>
@@ -320,7 +331,7 @@
   </section>
 
   <!-- ============ КОНДИЦИОНЕР ============ -->
-  <section class="section" id="konditsioner">
+  <section class="section" id="konditsioner" data-razdel="konditsioner">
     <div class="wrap">
       <div class="shead">
         <h2 class="shead__h">Кондиционер</h2>
@@ -336,7 +347,7 @@
   </section>
 
   <!-- ============ ШИНОМОНТАЖ ============ -->
-  <section class="section" id="shinomontazh">
+  <section class="section" id="shinomontazh" data-razdel="shinomontazh">
     <div class="wrap">
       <div class="shead">
         <h2 class="shead__h">Шиномонтаж</h2>
@@ -511,6 +522,6 @@
   </div>
 </dialog>
 
-<script src="script.js?v=6f5ad1b2"></script>
+<script src="script.js?v=15ff0dd6"></script>
 </body>
 </html>

@@ -273,6 +273,37 @@ input, textarea, button, select { font: inherit; color: inherit; }
 }
 .ndrop.is-open .ndrop__sub { display: flex; }
 .ndrop__sub a { padding: .5rem .9rem; border-bottom: 0; }
+
+/* ---------- полоса разделов на странице «Услуги» ---------- */
+
+/* Она появляется, когда страница показывает одну работу вместо всего перечня:
+   по ней видно, где ты находишься, и куда уйти дальше. */
+.raboty {
+  background: var(--paper-hi);
+  border-bottom: 1px solid var(--rule);
+}
+.raboty__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem 1.15rem;
+  padding-block: .6rem;
+  font-size: .9375rem;
+}
+.raboty a {
+  padding-block: .15rem;
+  color: var(--steel);
+  border-bottom: 2px solid transparent;
+}
+.raboty a:hover { color: var(--ink); border-bottom-color: var(--signal); }
+.raboty a[aria-current="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--coolant);
+}
+.raboty .raboty__all { margin-inline-start: auto; color: var(--coolant); font-weight: 600; }
+/* Скрытое убираем из потока настойчиво: у секций и полосы бывают свои display. */
+.raboty[hidden], .phead[hidden], [data-razdel][hidden] { display: none; }
 .ndrop__sub a:hover { background: var(--signal-tint); color: var(--ink); }
 /* Открытая сейчас страница помечена aria-current и в подменю: та же жёлтая
    подложка, что у наведения, — человек видит, где он. */
