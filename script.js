@@ -571,38 +571,51 @@
       sendEl.addEventListener('click', function () {
         var car = carEl ? carEl.value.trim() : '';
         var works = chosen().map(function (b) { return b.getAttribute('data-w'); });
+        var booking = document.getElementById('booking');
+
+        /* Наряд и форма записи стоят на разных страницах: наряд — на «Ценах»,
+           форма — на «Контактах». Если формы на этой странице нет, уходим к ней,
+           передав собранный текст в адресе — см. «что попадёт в форму из ссылки»
+           ниже. Итог за работу с собой не берём: цен на «Контактах» нет, они
+           живут на «Ценах». */
+        var строки = [];
+        if (car) строки.push('Автомобиль: ' + car);
+        if (works.length) строки.push('Нужно: ' + works.join(', ').toLowerCase());
+        var текст = строки.join('\n');
+
+        if (!booking) {
+          location.href = адресЗаписи({ chto: текст, avto: car }) + '#booking';
+          return;
+        }
+
         var what = document.getElementById('f-what');
         var carField = document.getElementById('f-car');
-
-        if (what) {
-          var lines = [];
-          if (car) lines.push('Автомобиль: ' + car);
-          if (works.length) {
-            lines.push('Нужно: ' + works.join(', ').toLowerCase());
-            lines.push('Итого за работу: ' + sumEl.textContent);
-          }
-          what.value = lines.join('\n');
-        }
+        if (what) what.value = текст;
         if (carField && car && !carField.value) carField.value = car;
 
-        document.getElementById('booking').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        booking.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
         setTimeout(function () {
-          var name = document.getElementById('f-name');
-          if (name && !name.value) name.focus({ preventScroll: true });
+          var имя = document.getElementById('f-name');
+          if (имя && !имя.value) имя.focus({ preventScroll: true });
         }, reduce ? 0 : 500);
       });
     }
   })();
 
-  /* ---------- услуга из ссылки ---------- */
+  /* ---------- что попадёт в форму из ссылки ---------- */
 
-  /* Кнопка «Записаться» на странице работы ведёт в форму записи с параметром
-     в адресе — например, kontakty.html?usluga=shinomontazh#booking. Название
-     услуги подставляем в поле «Что беспокоит»: заявка с телефона, где человек
-     написал только имя и телефон, приходит к мастеру не пустой.
-     В адресе стоит короткий слаг латиницей, а русский текст живёт здесь —
-     так адрес остаётся читаемым, а формулировка в одном месте.
-     Новую страницу работы добавляют сюда и в ссылку кнопки в сборщике
+  /* Кнопки ведут в форму записи с данными в адресе: «Записаться» на странице
+     работы — kontakty.html?usluga=shinomontazh#booking, «Отправить заявку»
+     в заказ-наряде на «Ценах» — kontakty.html?chto=…&avto=…#booking. Поля
+     формы заполняются сами: заявка с телефона, где написаны только имя и
+     телефон, приходит к мастеру не пустой.
+
+     Услуга идёт коротким слагом, а русский текст берётся из карты ниже: по
+     ссылке нельзя подсунуть в поле чужой текст. Список работ из наряда так
+     не передать, поэтому он идёт текстом — но в поле он попадает значением
+     (value), а не разметкой, и обрезается по длине.
+
+     Новую страницу работы вписывают в карту и в ссылку кнопки в сборщике
      (работа/проверки/sobrat.js), иначе услуга в заявку не попадёт. */
   var УСЛУГИ_ИЗ_ССЫЛКИ = {
     'to': 'ТО',
@@ -613,18 +626,35 @@
     'tormoza': 'Тормоза'
   };
 
-  (function услугаИзСсылки() {
+  /* Адрес формы записи с переносом данных в её поля. Цены сюда не передаём:
+     они живут на «Ценах», а не на «Контактах». */
+  function адресЗаписи(поля) {
+    var части = [];
+    for (var имя in поля) {
+      if (!поля[имя]) continue;
+      части.push(имя + '=' + encodeURIComponent(поля[имя]));
+    }
+    return 'kontakty.html' + (части.length ? '?' + части.join('&') : '');
+  }
+
+  /* Значение из адреса. В разметку оно не попадает никогда — только в поле. */
+  function изСсылки(имя) {
+    var найденное = new RegExp('[?&]' + имя + '=([^&#]*)').exec(location.search);
+    return найденное ? decodeURIComponent(найденное[1]) : '';
+  }
+
+  (function поляИзСсылки() {
     var what = document.getElementById('f-what');
     if (!what) return;
+    var car = document.getElementById('f-car');
 
-    var найденное = /[?&]usluga=([^&#]*)/.exec(location.search);
-    var услуга = найденное ? УСЛУГИ_ИЗ_ССЫЛКИ[decodeURIComponent(найденное[1])] : '';
+    var услуга = УСЛУГИ_ИЗ_ССЫЛКИ[изСсылки('usluga')] || '';
+    var текст = изСсылки('chto').slice(0, 400);
+    var авто = изСсылки('avto').slice(0, 60);
 
-    /* Текст из адреса в поле не попадает: подставляем только название из
-       списка выше. Уже написанное человеком не трогаем. */
-    if (!услуга || what.value.trim()) return;
-
-    what.value = услуга;
+    /* Уже написанное человеком не трогаем. */
+    if (!what.value.trim()) what.value = услуга || текст;
+    if (car && авто && !car.value.trim()) car.value = авто;
   })();
 
   /* ---------- форма записи ---------- */
