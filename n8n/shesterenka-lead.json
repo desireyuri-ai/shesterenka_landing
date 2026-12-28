@@ -144,6 +144,21 @@
     },
     {
       "parameters": {
+        "chatId": "ЗАМЕНИТЕ_НА_CHAT_ID",
+        "text": "=Новая заявка с сайта\n\nИмя: {{ $json['имя'] }}\nТелефон: {{ $json['телефон'] }}\n{{ $json['марка'] ? 'Автомобиль: ' + $json['марка'] + '\\n' : '' }}Что случилось: {{ $json['что случилось'] }}\nВремя: {{ $json['время'] }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "3f1a6c20-8f5b-4a1e-9c77-2b4d8e10a009",
+      "name": "Сообщение в Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [650, 200],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
         "respondWith": "json",
         "responseBody": "={{ JSON.stringify({ ok: true, message: 'Заявка принята' }) }}",
         "options": {
@@ -154,7 +169,7 @@
       "name": "Ответ: заявка принята",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [760, 200]
+      "position": [880, 200]
     },
     {
       "parameters": {
@@ -241,7 +256,7 @@
       "main": [
         [
           {
-            "node": "Ответ: заявка принята",
+            "node": "Сообщение в Telegram",
             "type": "main",
             "index": 0
           }
@@ -249,6 +264,17 @@
         [
           {
             "node": "Ответ: сбой записи",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Сообщение в Telegram": {
+      "main": [
+        [
+          {
+            "node": "Ответ: заявка принята",
             "type": "main",
             "index": 0
           }
